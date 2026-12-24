@@ -141,6 +141,16 @@ li small{display:block;color:var(--mute);font-size:16px}
 .main:disabled{background:var(--deep);color:var(--soft);box-shadow:none}
 #gapDe{color:var(--mute);border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 @media(max-height:760px),(max-width:380px){.tray{padding:8px 0 10px}#gapMsg{font-size:16px;min-height:24px;margin-bottom:6px}#tiles{gap:8px;margin-bottom:10px}.tile{font-size:18px;min-height:44px;padding:6px 11px}.tray .row>*{min-height:48px;padding-block:8px}}
+/* sicherheitsstufen */
+.lv{flex:none;font-style:normal;font-size:15px;font-weight:700;border-radius:10px;padding:3px 9px;white-space:nowrap;background:var(--tint);color:var(--ink)}
+.lv.unsicher{background:var(--no);color:var(--noink)}.lv.geht{background:var(--again);color:var(--againink)}.lv.sitzt{background:var(--ok);color:var(--okink)}
+.dot,.bar5 i{background:var(--mute)}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px}
+.unsicher:is(.dot,.bar5 i){background:#e0455c}.geht:is(.dot,.bar5 i){background:#f08c1f}.sicher:is(.dot,.bar5 i){background:#4d7df0}.sitzt:is(.dot,.bar5 i){background:#2fa35a}
+#p-lv{margin-top:10px;font-size:16px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 14px}.bar5{display:flex;gap:2px;width:100%;height:10px;border-radius:5px;overflow:hidden;margin-bottom:4px}.bar5 i{min-width:4px}
+#lvs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}#lvs button{min-height:44px;border-radius:14px;padding:6px 13px;font-size:17px;border:2px solid var(--line)}#lvs button[aria-pressed=true]{border-color:currentColor;background:var(--tint)}#lvs :disabled{opacity:.45;cursor:default}
+#lv{display:flex;gap:8px;align-items:center;margin-bottom:auto;min-height:30px}#card:has(#lv:not([hidden]))::after{content:"";margin-top:auto;height:30px}
+#items .ownText{background:var(--sun);color:var(--sunink);border-radius:20px;padding:14px 18px;margin-bottom:26px;max-width:640px}#items .ownText small{display:block;font-size:16px;line-height:1.35}#items .ownText:disabled{background:var(--tint);color:var(--ink);cursor:default}
+#gapText.rows p+p{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#gapText.rows{line-height:1.9}#gapText.rows small{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:17px;line-height:1.35;color:var(--mute)}
 /* Aussparung und Leiste beim Start vom Startbildschirm */
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #play,#gap{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
@@ -149,7 +159,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <div class="wrap hello"><h1>Englisch üben</h1><p>Was möchtest du heute machen?</p></div>
  <div class="wrap" id="resume"><button class="main" id="resumeBtn">Weitermachen: <span id="resumeName"></span></button></div>
  <nav class="wrap menu" aria-label="Bereiche">
-  <a href="#vokabeln"><div class="demo" aria-hidden="true"><span>schießen</span><span class="g">shoot</span><span class="g">kick</span></div><div><h2>Vokabeln</h2><p id="p-v"></p></div></a>
+  <a href="#vokabeln"><div class="demo" aria-hidden="true"><span>schießen</span><span class="g">shoot</span><span class="g">kick</span></div><div><h2>Vokabeln</h2><p id="p-v"></p><div id="p-lv" hidden></div></div></a>
   <a href="#gespraeche"><div class="demo" aria-hidden="true"><span class="l">What can I get you?</span><span class="r y">A coffee, please.</span></div><div><h2>Gespräche</h2><p id="p-d"></p></div></a>
   <a href="#grammatik"><div class="demo" aria-hidden="true"><span>I go</span><span>she go<u>es</u></span></div><div><h2>Grammatik</h2><p id="p-g"></p></div></a>
   <a href="#lueckentext"><div class="demo" aria-hidden="true">I<span class="slot"></span>up at 7<span class="y">wake</span></div><div><h2>Lückentext</h2><p id="p-l"></p></div></a>
@@ -164,7 +174,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <section class="list"><div class="wrap">
   <div class="bar"><div><h2 id="count"></h2><p class="know" id="known"></p></div>
   <input id="find" type="search" placeholder="Wort suchen" aria-label="Wort suchen" autocomplete="off"></div>
-  <ul id="words"></ul><div class="acts"><button class="ghost" id="moreWords">Mehr anzeigen</button></div></div></section>
+  <div id="lvs" role="group" aria-label="Nach Sicherheit filtern"></div><ul id="words"></ul><div class="acts"><button class="ghost" id="moreWords">Mehr anzeigen</button></div></div></section>
 </main>
 <main id="section" hidden>
  <div class="wrap head"><a class="up" href="#" data-go=""><span aria-hidden="true">←</span> Übersicht</a><h1 id="secTitle"></h1><p id="secIntro"></p></div>
@@ -177,7 +187,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <main id="play" class="wrap" hidden>
  <div class="top"><button id="quit" aria-label="Übung beenden">×</button><div class="track" role="progressbar" aria-label="Fortschritt" id="track"><i id="fill"></i></div></div>
  <h2 id="task"></h2>
- <div id="box"><div class="deck" id="deck"><div class="stack" id="stack"><div id="card"><div id="word"></div><div id="hint"></div><div id="also"></div></div></div></div>
+ <div id="box"><div class="deck" id="deck"><div class="stack" id="stack"><div id="card"><div id="lv"></div><div id="word"></div><div id="hint"></div><div id="also"></div></div></div></div>
  <div id="talk"><div class="whois"><span id="who"></span><button class="text" id="de"></button></div><div id="chat"></div></div></div>
  <div id="msg" role="status" aria-live="polite"></div>
  <div id="ask">
@@ -203,9 +213,11 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <script src="words.js"></script>
 <script src="check.js"></script>
 <script src="grammar.js"></script>
+<script src="why.js"></script>
 <script src="gaps.js"></script>
 <script src="sentences.js"></script>
 <script src="dialogs.js"></script>
+<script src="level.js"></script>
 <script src="voice.js"></script>
 <script src="app.js"></script>
 <script>

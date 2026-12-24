@@ -17,6 +17,7 @@ const loading=fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).th
 
 const blocks=t=>t.trim().split(/^## /m).filter(b=>b.trim()).map(b=>{const l=b.trim().split('\n');return{head:l[0].split('|').map(x=>x.trim()),lines:l.slice(1)}});
 const long=(de,p)=>({de,long:true,get en(){delete this.en;return this.en=[...new Set(expand(p))].map(t=>({t:tidy(t,de)}))}});
+const REASONS=Object.fromEntries(blocks(WHY).map(b=>[b.head[0],b.lines.map(l=>l.split(' | '))]));
 const LESSONS=blocks(GRAMMAR).map(({head:[group,name,sub],lines})=>{
   const L={group,name,sub,text:[],ex:[],q:[]};
   for(const l of lines){const p=l.slice(1).split('|').map(x=>x.trim());
@@ -24,11 +25,12 @@ const LESSONS=blocks(GRAMMAR).map(({head:[group,name,sub],lines})=>{
     else if(l[0]==='?')L.q.push({de:p[0],opts:p.slice(1,4),note:p[4],en:[{t:p[0].replace('___',p[1]==='–'?'':p[1]).replace(/\s+([.,!?])/g,'$1').replace(/^\s*[a-z]/,c=>c.trim().toUpperCase()).replace(/\s+/g,' ')}]});
     else if(l[0]==='!')L.q.push(long(p[0],p.slice(1).join('|')));
     else L.text.push(l)}
+  const why=REASONS[name];L.q.filter(q=>q.opts).forEach((q,i)=>q.why=['',...(why?.[i]||[])]);
   return L});
 const TOPICS=blocks(SENT).map(({head,lines})=>({name:head[0],q:lines.map(l=>{const [de,p]=l.split(' | ');return long(de,p)})}));
-const TALKS=blocks(DIALOGS).map(({head:[name,sub,who],lines})=>{
+const TALKS=blocks(DIALOGS).map(({head:[name,sub,who,group],lines})=>{
   const turns=lines.map(l=>{const [a,b]=l.slice(2).split(' | ');return l[0]==='<'?{en:a,de:b}:{me:true,item:long(a,b)}});
-  return{name,sub,who,turns,q:turns.filter(t=>t.me).map(t=>t.item)}});
+  return{name,sub,who,group,turns,q:turns.filter(t=>t.me).map(t=>t.item)}});
 const TEXTS=blocks(GAPS).map(({head:[name,group],lines})=>{
   const parts=lines[0].split(/\{([^}]+)\}/);
   return{name,group,parts,sol:parts.filter((x,i)=>i%2),extra:lines[1].slice(1).split(',').map(x=>x.trim()),de:lines[2].slice(1).trim()}});
@@ -41,11 +43,61 @@ const SEC={
   d:{hash:'gespraeche',title:'Gespräche',intro:'Du hörst dein Gegenüber und antwortest auf Englisch.',items:TALKS,next:'Nächstes Gespräch',one:'Gespräch',many:'Gespräche'}};
 const TASK={v:'Übersetze ins Englische',s:'Übersetze den Satz'};
 
-let S={stat:{},own:{},round:null,typing:false,prog:{},level:'1',hideDe:false};
+let S={stat:{},own:{},round:null,typing:false,prog:{},level:'1',lv:'',hideDe:false};
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const prog=(k,id)=>S.prog[k+(SEC[k].items[id].name)]||{};
+const nameOf=R=>R.text?R.text.name:SEC[R.k].items[R.id].name;
+const textOf=R=>R.text||TEXTS[R.id];
 const setProg=(k,id,v)=>S.prog[k+(SEC[k].items[id].name)]=v;
+
+/* ---------- Was sie schon kann ---------- */
+const lv=w=>lvOf(S.stat[w.de]);
+const chip=n=>`<i class="lv ${LV[n][0]}">${LV[n][1]}</i>`;
+// Beim ersten Versuch richtig: eine Stufe weiter. Falsch: zwei zurück, nicht ganz auf Anfang.
+const boxAfter=(de,good)=>{const b=S.stat[de]?.box||0;return good?Math.min(5,b+1):Math.max(0,b-2)};
+function rate(de,good){S.stat[de]={box:boxAfter(de,good),t:Date.now(),...(good?{}:{bad:1})};mine=null}
+let mine=null; // Grundformen aller schon gewussten Wörter
+function knownStems(){if(!mine){mine=new Set();for(const de in S.stat){const w=BY[de];if(w&&S.stat[de].box>0)for(const e of w.en)for(const x of stems(e.t))mine.add(x)}}return mine}
+const textFor=(k,x)=>k==='l'?x.parts.join(''):k==='d'?x.turns.map(t=>t.me?t.item.en[0].t:t.en).join(' '):x.q.map(q=>q.en[0].t).join(' ');
+const need=(k,x)=>x.need??=stems(textFor(k,x));
+const share=set=>{const m=knownStems();let n=0;for(const x of set)if(m.has(x))n++;return set.size?n/set.size:1};
+const open1=(k,i)=>{const p=prog(k,i);return p.best==null||p.best<p.n};
+// Noch nicht geschaffte Einträge, die mit den meisten bekannten Wörtern zuerst
+const best=(k,not=-1)=>SEC[k].items.map((x,i)=>i).filter(i=>i!==not&&open1(k,i)).map(i=>[share(need(k,SEC[k].items[i])),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[1]);
+const nextId=(k,id)=>{if(k!=='g'){const b=best(k,id)[0];if(b!=null)return b}return id+1<SEC[k].items.length?id+1:null};
+
+/* Lückentext aus den eigenen Wörtern: Sätze der App, in denen ein geübtes Wort vorkommt */
+let PAIRS=null;
+const deKey=s=>s.toLowerCase().replace(/^(der|die|das|sich) /,'').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-zß ]/g,' ').trim();
+function pairs(){if(PAIRS)return PAIRS;const seen=new Set(),out=[];
+  const add=(en,de)=>{const n=en.split(' ').length;if(n<4||n>14||!/[.?!]$/.test(en)||seen.has(en))return;seen.add(en);out.push({en,de,key:' '+deKey(de)+' '})};
+  for(const T of TOPICS)for(const q of T.q)add(q.en[0].t,q.de);
+  for(const L of LESSONS)for(const [e,d] of L.ex)add(e,d);
+  for(const D of TALKS)for(const t of D.turns)t.me?add(t.item.en[0].t,t.item.de):add(t.en,t.de);
+  PAIRS={list:out,by:{}};out.forEach((p,i)=>{for(const m of p.en.matchAll(/[A-Za-z]+(?:'[a-z]+)?/g)){const w=m[0].toLowerCase();if(w.length>2&&m[0]===w&&!BASIC.has(w))(PAIRS.by[stem(w)]??=[]).push([i,m.index,m[0]])}});
+  return PAIRS}
+function spots(w){ // Stellen, an denen dieses Wort mit dieser Bedeutung steht
+  const P=pairs(),k=deKey(w.de);if(k.length<3||k.includes(' '))return[];
+  const root=k.length>5?k.replace(/(en|n)$/,'').slice(0,7):k.replace(/(en|n)$/,''),out=[];
+  for(const e of w.en){const t=e.t.toLowerCase().replace(/^to /,'');if(!/^[a-z]{3,}$/.test(t)||BASIC.has(t))continue;
+    for(const s of P.by[stem(t)]||[])if(P.list[s[0]].key.includes(' '+root))out.push(s)}
+  return out}
+function ownText(){
+  const lastW=new Set(S.ownWords||[]),ws=mixed(Object.keys(S.stat).map(d=>BY[d]).filter(Boolean)).sort((a,b)=>lastW.has(a.de)-lastW.has(b.de)||lv(a)-lv(b)||S.stat[a.de].t-S.stat[b.de].t);
+  const rows=[],used=new Set(),taken=[],same=(a,b)=>accepted(a).some(x=>accepted(b).some(y=>stem(norm(x))===stem(norm(y))));
+  const lastT=new Set(S.ownLast||[]),spare=[];
+  for(const w of ws){const all=mixed(spots(w));if(!all.length)continue;
+    if(taken.some(o=>same(o,w)))continue;
+    const hit=rows.length<5&&(all.find(s=>!used.has(s[0])&&!lastT.has(PAIRS.list[s[0]].en))||all.find(s=>!used.has(s[0])));
+    if(!hit){spare.push(all[0][2].toLowerCase());taken.push(w);if(spare.length>1)break;continue}
+    const p=PAIRS.list[hit[0]];used.add(hit[0]);taken.push(w);
+    rows.push({de:p.de,w:w.de,a:p.en.slice(0,hit[1]),sol:hit[2],b:p.en.slice(hit[1]+hit[2].length)})}
+  if(rows.length<5)return null;
+  const parts=[];rows.forEach((r,i)=>{parts[2*i]=(parts[2*i]||'')+(i?' ':'')+r.a;parts[2*i+1]=r.sol;parts[2*i+2]=r.b});
+  return{name:'Aus deinen Wörtern',rows,parts,sol:rows.map(r=>r.sol),extra:spare,de:''}}
+function beginOwn(){const T=ownText();if(!T)return go('vokabeln');S.ownLast=T.rows.map(r=>r.a+r.sol+r.b);S.ownWords=T.rows.map(r=>r.w);
+  S.round={k:'l',id:-1,text:T,tiles:mixed([...T.sol,...T.extra]),fill:T.sol.map(()=>null),mark:[],tries:0};save();enter()}
 
 /* ---------- Antworten prüfen ---------- */
 const accepted=w=>w.en.map(e=>e.t).concat(w.more||[],S.own[w.de]||[]);
@@ -109,15 +161,22 @@ function start(){view('start');
   const n=WORDS.filter(w=>(S.stat[w.de]?.box||0)>0).length;
   $('p-v').textContent=n?`${n.toLocaleString('de')} von ${WORDS.length.toLocaleString('de')} Wörtern gewusst`:`${WORDS.length.toLocaleString('de')} Wörter in 10 Stufen`;
   for(const k in SEC){const c=doneCount(k),t=SEC[k].items.length;$('p-'+k).textContent=c?`${c} von ${t} ${SEC[k].many} gemacht`:`${t} ${SEC[k].many}`}
-  $('resume').hidden=!S.round;if(S.round)$('resumeName').textContent=S.round.k==='v'?'Vokabeln':SEC[S.round.k].items[S.round.id].name;
+  $('resume').hidden=!S.round;if(S.round)$('resumeName').textContent=S.round.k==='v'?'Vokabeln':nameOf(S.round);
+  const c=levels(WORDS),n1=c[1]+c[2]+c[3]+c[4];$('p-lv').hidden=!n1;$('p-lv').innerHTML=!n1?'':`<div class="bar5" aria-hidden="true">${[1,2,3,4].filter(i=>c[i]).map(i=>`<i class="${LV[i][0]}" style="flex:${c[i]}"></i>`).join('')}</div>`+[1,2,3,4].filter(i=>c[i]).map(i=>`<span><i class="dot ${LV[i][0]}"></i>${c[i].toLocaleString('de')} ${LV[i][1].toLowerCase()}</span>`).join('');
 }
+const levels=a=>{const c=[0,0,0,0,0];for(const w of a)c[lv(w)]++;return c};
 let shown=100,sec='g';
 function section(k){view('section');sec=k;const c=SEC[k];
   $('secTitle').textContent=c.title;$('secIntro').textContent=c.intro;
   const groups={};c.items.forEach((x,i)=>(groups[x.group||'']??=[]).push([x,i]));
-  $('items').innerHTML=Object.entries(groups).map(([g,xs])=>(g?`<h2>${esc(k==='l'?{leicht:'Leicht',mittel:'Mittel',knifflig:'Knifflig'}[g]:g)}</h2>`:'')+'<ul>'+xs.map(([x,i])=>{
+  const some=knownStems().size>4,row=([x,i],why)=>{
     const p=prog(k,i),st=p.best==null?'':p.best>=p.n?'<i class="ok">Geschafft</i>':`<i>${p.best} von ${p.n}</i>`;
-    return `<li><button data-open="${i}"><span><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:k==='s'?`<small>${x.q.length} Sätze</small>`:''}</span>${st}</button></li>`}).join('')+'</ul>').join('');
+    const sub=[x.sub||(k==='s'?`${x.q.length} Sätze`:''),k!=='g'&&some?`${Math.round(100*share(need(k,x)))} % der Wörter bekannt`:''].filter(Boolean).join(' · ');
+    return `<li><button data-open="${i}"><span><b>${esc(x.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${st}</button></li>`};
+  const top=k!=='g'&&some?best(k).slice(0,3):[],own=k==='l'?!!ownText():false;
+  $('items').innerHTML=(k==='l'?`<button class="ownText" data-own1 ${own?'':'disabled'}><span><b>Aus deinen Wörtern</b><small>${own?'Jedes Mal neu, mit Wörtern, die du noch festigen solltest.':'Übe zuerst etwa zwei Runden Vokabeln. Dann entstehen hier Lückentexte aus genau diesen Wörtern.'}</small></span></button>`:'')
+   +(top.length?`<h2>Passt zu deinen Wörtern</h2><ul>${top.map(i=>row([c.items[i],i])).join('')}</ul>`:'')
+   +Object.entries(groups).map(([g,xs])=>(g?`<h2>${esc(k==='l'?{leicht:'Leicht',mittel:'Mittel',knifflig:'Knifflig'}[g]:g)}</h2>`:'')+'<ul>'+xs.map(x=>row(x)).join('')+'</ul>').join('');
 }
 function openItem(k,id){
   if(k==='l')return begin('l',id);
@@ -137,17 +196,21 @@ function list(){
   const q=$('find').value.trim().toLowerCase(),p=pool(),k=p.filter(w=>(S.stat[w.de]?.box||0)>0).length;
   $('count').textContent=q?'Suche in allen Wörtern':`${p.length.toLocaleString('de')} Wörter`;
   $('known').textContent=k?`${k} davon hast du schon gewusst`:'';
-  let f=q?WORDS.filter(w=>w.de.toLowerCase().includes(q)||accepted(w).some(x=>x.toLowerCase().includes(q))):p;
+  const c=levels(p);if(S.lv!==''&&!c[S.lv])S.lv='';$('lvs').hidden=!!q||c[0]===p.length;
+  $('lvs').innerHTML=`<button data-lv="" aria-pressed="${S.lv===''}">Alle</button>`+LV.map((l,i)=>`<button data-lv="${i}" aria-pressed="${S.lv===i}" ${c[i]?'':'disabled'}><i class="dot ${l[0]}"></i>${l[1]} <b>${c[i].toLocaleString('de')}</b></button>`).join('');
+  let f=q?WORDS.filter(w=>w.de.toLowerCase().includes(q)||accepted(w).some(x=>x.toLowerCase().includes(q))):S.lv!==''?p.filter(w=>lv(w)===S.lv):p;
   if(q){const r=w=>{const d=w.de.toLowerCase().replace(/^(der|die|das|sich) /,'');return d===q||w.en.some(e=>e.t.toLowerCase()===q)?0:d.startsWith(q)?1:2};f=f.map(w=>[r(w),w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
   $('words').innerHTML=f.slice(0,shown).map(w=>`<li>${sayBtn(w.en[0].t)}<span><b>${esc(w.de)}</b><small>${w.en.slice(0,4).map(line).join(', ')}</small>`+
-    (S.own[w.de]||[]).map(o=>`<button class="own" data-de="${esc(w.de)}" data-own="${esc(o)}" aria-label="Eigene Antwort ${esc(o)} entfernen">${esc(o)} ×</button>`).join('')+`</span></li>`).join('')||'<li>Kein Wort gefunden.</li>';
+    (S.own[w.de]||[]).map(o=>`<button class="own" data-de="${esc(w.de)}" data-own="${esc(o)}" aria-label="Eigene Antwort ${esc(o)} entfernen">${esc(o)} ×</button>`).join('')+`</span>${lv(w)?chip(lv(w)):''}</li>`).join('')||'<li>Kein Wort gefunden.</li>';
   $('moreWords').hidden=f.length<=shown;
 }
 // Auswahl: zuerst Verfehltes, dann Neues aus der gewählten Stufe, dazu ein paar alte Wörter
 function pick(){
   if(!Object.keys(S.stat).length&&S.level==='1')return WORDS.slice(0,SIZE).map(w=>w.de);
-  const p=pool(),st=w=>S.stat[w.de],day=864e5,now=Date.now();
-  const miss=mixed(WORDS.filter(w=>st(w)?.box===0)).slice(0,5);
+  const p=pool(),st=w=>S.stat[w.de];
+  if(S.lv!==''){const a=mixed(p.filter(w=>lv(w)===S.lv)).sort((a,b)=>(st(a)?.t||0)-(st(b)?.t||0)).slice(0,SIZE);if(a.length)return mixed(a).map(w=>w.de)}
+  const day=864e5,now=Date.now();
+  const miss=mixed(WORDS.filter(w=>st(w)&&(st(w).box===0||st(w).bad))).slice(0,5);
   const old=p.filter(w=>st(w)?.box>0&&now-st(w).t>day*2**(st(w).box-1)).sort((a,b)=>st(a).t-st(b).t).slice(0,4);
   const fresh=mixed(p.filter(w=>!st(w)));
   const rest=p.filter(w=>st(w)).sort((a,b)=>st(a).box-st(b).box||st(a).t-st(b).t);
@@ -162,7 +225,7 @@ function begin(k,id=0){
   let q;
   if(k==='v')q=pick();
   else if(k==='l'){const T=TEXTS[id],tiles=mixed([...T.sol,...T.extra]);S.round={k,id,tiles,fill:T.sol.map(()=>null),mark:[],tries:0};save();return enter()}
-  else if(k==='s'){const b=prog('s',id).box||{};q=mixed(TOPICS[id].q.map((_,i)=>i)).sort((x,y)=>(b[x]||0)-(b[y]||0)).slice(0,10)}
+  else if(k==='s'){const b=prog('s',id).box||{};const Q=TOPICS[id].q,s=Q.map(q=>share(stems(q.en[0].t)));q=mixed(Q.map((_,i)=>i)).sort((x,y)=>(b[x]||0)-(b[y]||0)||s[y]-s[x]).slice(0,10)}
   else q=SEC[k].items[id].q.map((_,i)=>i);
   S.round={k,id,q,n:q.length,done:0,good:0,missed:[],res:null,draft:'',said:[]};save();enter();
 }
@@ -173,7 +236,7 @@ function resume(){
   view('play');held=false;if(!typing&&!Voice.on)Voice.start();draw('',true);
 }
 const showTime=(R,r)=>{const w=cur();if(R.k==='d')return 3200+(lastReply(R)?lastReply(R).en.length*90:0)+(r.kind==='ok'?0:2500);
-  if(w.opts)return r.kind==='ok'?2600:7000;if(w.long)return r.kind==='ok'?2600:6500;return r.kind==='ok'?1700:4200};
+  if(w.opts)return r.kind==='ok'?2600:Math.max(8000,4000+$('also').textContent.length*70);if(R.k==='g'&&r.kind!=='ok')return 10000;if(w.long)return r.kind==='ok'?2600:6500;return r.kind==='ok'?1700:4200};
 function auto(){clearTimeout(timer);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(r&&!held)timer=setTimeout(next,showTime(R,r))}
 const saying=()=>S.round?.k==='v'?'das englische Wort':S.round?.k==='d'?'deine Antwort auf Englisch':'den Satz auf Englisch';
 const mic=(s,m)=>{$('mic').classList.toggle('on',s!=='off');$('mic').ariaPressed=s!=='off';const R=S.round;if(!R||R.k==='l'||R.res||typing||$('play').hidden||cur().opts)return;$('msg').textContent=m||(s==='wait'||s==='on'&&partner?'Hör zu …':s==='on'?`Ich höre zu. Sag ${saying()}.`:`Tippe auf das Mikrofon und sag ${saying()}.`)};
@@ -217,11 +280,12 @@ function draw(note='',fresh=false){
   if(!r)clearTimeout(timer);$('ask').hidden=!!r;$('after').hidden=!r;
   $('opts').hidden=!isOpt;$('foot').hidden=isOpt;
   if(chat)drawChat(R);
+  $('lv').hidden=R.k!=='v';if(R.k==='v'){const k=R.q[0],a=lv(w),b=r&&!R.missed.includes(k)?lvOf({box:boxAfter(k,r.kind==='ok')}):a;$('lv').innerHTML=a===b?chip(a):`${chip(a)}<span aria-label="jetzt">→</span>${chip(b)}`}
   if(r){
     hush();
     $('word').textContent=r.show;$('word').lang='en';$('hint').textContent=isOpt?'':w.de;
     const rest=w.long||isOpt?[]:w.en.filter(e=>e.t!==r.show).slice(0,3),me=w.en.find(e=>e.t===r.show);
-    $('also').textContent=isOpt?w.note:(me?.n&&rest.length?`„${me.t}“: ${me.n}. `:'')+(rest.length?'Auch richtig: '+rest.map(e=>e.t+(e.n?` (${e.n})`:'')).join(', '):'');
+    if(isOpt||R.k==='g'&&r.kind!=='ok')$('also').innerHTML=reason(R,w,r);else $('also').textContent=(me?.n&&rest.length?`„${me.t}“: ${me.n}. `:'')+(rest.length?'Auch richtig: '+rest.map(e=>e.t+(e.n?` (${e.n})`:'')).join(', '):'');
     $('msg').textContent=r.kind==='ok'?(r.typo?'Richtig! Kleiner Tippfehler: So schreibt man es.':'Richtig!')
       :(r.given?`Deine Antwort: „${r.given}“. `:'')+(chat?'':r.kind==='again'?(w.long||isOpt?'Der Satz kommt':'Das Wort kommt')+' gleich noch einmal.':'Das üben wir beim nächsten Mal weiter.');
     $('mine').hidden=!r.given||r.kind==='ok'||isOpt; $('hear').hidden=!canSay; Voice.mute();$('hold').textContent=held?'Automatisch weiter':'Anhalten';if(typing)$('next').focus({preventScroll:true});auto();
@@ -244,6 +308,13 @@ function draw(note='',fresh=false){
     if(typing)$('answer').focus({preventScroll:true});
   }
 }
+// Warum die gewählte Antwort falsch war, dann die Regel
+const noBreak=t=>t.replace(/([ >(])-(?=[a-z])/g,'$1\u2011');
+const bare=o=>o==='–'||o==='nichts'?'Ohne Wort':`„${o}“`;
+function reason(R,w,r){
+  if(!w.opts)return `<b>Regel:</b> ${noBreak(LESSONS[R.id].text[0])}`;
+  const i=w.opts.indexOf(r.given==='nichts'?'–':r.given),y=r.kind!=='ok'&&w.why?.[i];
+  return noBreak((y?`<b>Warum nicht ${esc(bare(r.given))}?</b> ${esc(y)}<br>`:'')+(y?`<b>Regel:</b> `:'')+esc(w.note))}
 function finish(kind,given,hit,typo){
   const R=S.round,w=cur();
   R.res={kind,given,show:hit||nearest(w,given),typo:!!typo};R.draft='';save();draw();
@@ -262,7 +333,8 @@ function next(){
   if(r.kind==='again'){R.missed.push(key);R.q.push(key)}
   else{R.done++;if(good)R.good++;else if(first)R.missed.push(key)}
   if(R.k==='d')R.said.push(r.show);
-  if(R.k==='v'){const s=S.stat[key]||{box:0};s.box=good?Math.min(5,s.box+1):0;s.t=Date.now();S.stat[key]=s}
+  if(R.k==='v'&&first)rate(key,good);
+  if(R.k==='g'&&r.kind!=='ok'&&first)(R.why??={})[key]=r.given;
   if(R.k==='s'){const p=prog('s',R.id);(p.box??={})[key]=good?(p.box[key]||0)+1:0;setProg('s',R.id,p)}
   R.res=null;R.heard=false;R.mix=null;save();
   if(R.q.length)draw();else over();
@@ -274,36 +346,37 @@ function over(){
   $('score').textContent=`${R.good} von ${R.n}`;
   $('scoretext').textContent=R.good===R.n?'Alles auf Anhieb gewusst. Großartig!':'auf Anhieb gewusst. Gut gemacht!';
   $('panel').hidden=!R.missed.length;$('panelTitle').textContent=R.k==='v'?'Diese Wörter kommen bald wieder':'Das kannst du noch üben';
-  $('missed').innerHTML=R.missed.map(d=>itemOf(R,d)).map(w=>`<li>${sayBtn(w.en[0].t)}<span>${w.opts?`<b lang="en">${esc(w.en[0].t)}</b><small>${esc(w.note)}</small>`:`<b>${esc(w.de)}</b><small>${w.en.slice(0,w.long?1:4).map(line).join(', ')}</small>`}</span></li>`).join('');
+  $('missed').innerHTML=R.missed.map(d=>itemOf(R,d)).map((w,i)=>`<li>${sayBtn(w.en[0].t)}<span>${w.opts?`<b lang="en">${esc(w.en[0].t)}</b><small>${reason(R,w,{kind:'no',given:R.why?.[R.missed[i]]})}</small>`:`<b>${esc(w.de)}</b><small>${w.en.slice(0,w.long?1:4).map(line).join(', ')}</small>`}</span></li>`).join('');
   $('more').textContent=R.k==='v'?'Nächste Übung':SEC[R.k].next;$('again').hidden=R.k==='v';
-  if(R.k!=='v')$('more').hidden=R.id+1>=SEC[R.k].items.length;else $('more').hidden=false;
+  if(R.k!=='v')$('more').hidden=nextId(R.k,R.id)==null;else $('more').hidden=false;
 }
 let last=null;
 
 /* ---------- Lückentext ---------- */
 let sel=null;
 function drawGap(first){
-  const R=S.round,T=TEXTS[R.id];if(first){sel=null;$('gapTitle').textContent=T.name;$('gapMsg').textContent='Zieh die Wörter in die Lücken oder tippe sie an.'}
+  const R=S.round,T=textOf(R);if(first){sel=null;$('gapTitle').textContent=T.name;$('gapMsg').textContent='Zieh die Wörter in die Lücken oder tippe sie an.'}
   const used=new Set(R.fill.filter(x=>x!=null));
-  $('gapText').innerHTML=T.parts.map((p,i)=>{if(i%2===0)return esc(p);const g=(i-1)/2,t=R.fill[g];
-    return `<button class="gap ${R.mark[g]||''} ${sel===g?'sel':''} ${t!=null?'full':''}" data-gap="${g}" ${R.over||R.mark[g]==='ok'?'disabled':''} aria-label="Lücke ${g+1}${t!=null?': '+esc(R.tiles[t]):', leer'}">${t!=null?esc(R.tiles[t]):'&nbsp;'}</button>`}).join('');
+  const slot=g=>{const t=R.fill[g];return `<button class="gap ${R.mark[g]||''} ${sel===g?'sel':''} ${t!=null?'full':''}" data-gap="${g}" ${R.over||R.mark[g]==='ok'?'disabled':''} aria-label="Lücke ${g+1}${t!=null?': '+esc(R.tiles[t]):', leer'}">${t!=null?esc(R.tiles[t]):'&nbsp;'}</button>`};
+  $('gapText').classList.toggle('rows',!!T.rows);
+  $('gapText').innerHTML=T.rows?T.rows.map((r,g)=>`<p>${esc(r.a)}${slot(g)}${esc(r.b)}<small lang="de">${esc(r.de)}${R.over?chip(lv(BY[r.w])):''}</small></p>`).join(''):T.parts.map((p,i)=>i%2?slot((i-1)/2):esc(p)).join('');
   $('tiles').innerHTML=R.over?'':R.tiles.map((w,i)=>`<button class="tile" data-tile="${i}" ${used.has(i)?'disabled':''}>${esc(w)}</button>`).join('');
-  $('gapDe').hidden=!R.over;$('gapDe').textContent=T.de;
+  $('gapDe').hidden=!R.over||!T.de;$('gapDe').textContent=T.de;
   const all=R.fill.every(x=>x!=null);
   $('gapCheck').hidden=!!R.over;$('gapCheck').disabled=!all;$('gapShow').hidden=!!R.over;
-  $('gapNext').hidden=!R.over;$('gapNext').textContent=R.id+1<TEXTS.length?SEC.l.next:'Zur Übersicht';$('gapHear').hidden=!R.over||!canSay;
+  $('gapNext').hidden=!R.over;$('gapNext').textContent=T.rows||nextId('l',R.id)!=null?SEC.l.next:'Zur Übersicht';$('gapHear').hidden=!R.over||!canSay;
 }
 function put(tile,gap){const R=S.round;if(R.mark[gap]==='ok'||R.over)return;
   const from=R.fill.indexOf(tile);if(from>=0){R.fill[from]=from===gap?R.fill[gap]:R.fill[gap];R.mark[from]=''}
   R.fill[gap]=tile;R.mark[gap]='';sel=null;save();drawGap()}
 function takeOut(gap){const R=S.round;R.fill[gap]=null;R.mark[gap]='';sel=gap;save();drawGap()}
-function gapCheck(){const R=S.round,T=TEXTS[R.id];
+function gapCheck(){const R=S.round,T=textOf(R);
   R.mark=R.fill.map((t,g)=>R.tiles[t]===T.sol[g]?'ok':'no');const ok=R.mark.filter(m=>m==='ok').length;
-  if(!R.tries++)R.good=ok;
+  if(!R.tries++){R.good=ok;if(T.rows)T.rows.forEach((r,g)=>rate(r.w,R.mark[g]==='ok'))}
   if(ok===T.sol.length)gapDone(R.tries===1?'Alles richtig. Großartig!':'Jetzt stimmt alles. Gut gemacht!');
   else $('gapMsg').textContent=`${ok} von ${T.sol.length} richtig. Tausche die roten Wörter aus.`;
   save();drawGap()}
-function gapDone(m){const R=S.round,p=prog('l',R.id),n=R.fill.length;R.over=true;if(p.best==null||R.good>p.best)setProg('l',R.id,{best:R.good||0,n});$('gapMsg').textContent=m}
+function gapDone(m){const R=S.round;R.over=true;$('gapMsg').textContent=m;if(R.text)return;const p=prog('l',R.id),n=R.fill.length;if(p.best==null||R.good>p.best)setProg('l',R.id,{best:R.good||0,n})}
 const gapFull=T=>T.parts.join('');
 { // Ziehen mit Maus oder Finger; Antippen geht genauso
   let d=null;
@@ -325,10 +398,10 @@ const gapFull=T=>T.parts.join('');
   $('gap').addEventListener('click',e=>{const b=e.target.closest('.tile,.gap');if(b&&e.detail===0)tap(b)});
 }
 $('gapCheck').onclick=gapCheck;
-$('gapShow').onclick=()=>{const R=S.round,T=TEXTS[R.id],left=R.tiles.map((w,i)=>i);if(!R.tries)R.good=0;
+$('gapShow').onclick=()=>{const R=S.round,T=textOf(R),left=R.tiles.map((w,i)=>i);if(!R.tries){R.good=0;if(T.rows)for(const r of T.rows)rate(r.w,false)}
   R.fill=T.sol.map(w=>left.splice(left.findIndex(i=>R.tiles[i]===w),1)[0]);R.mark=T.sol.map(()=>'ok');gapDone('So ist es richtig.');save();drawGap()};
-$('gapHear').onclick=()=>speak(gapFull(TEXTS[S.round.id]));
-$('gapNext').onclick=()=>{const id=S.round.id+1;hush();S.round=null;save();if(id<TEXTS.length)begin('l',id),drawGap(true),scrollTo(0,0);else go(SEC.l.hash)};
+$('gapHear').onclick=()=>speak(gapFull(textOf(S.round)));
+$('gapNext').onclick=()=>{const own=!!S.round.text,id=own?0:nextId('l',S.round.id);hush();S.round=null;save();if(id!=null){own?beginOwn():begin('l',id);if(S.round)drawGap(true);scrollTo(0,0)}else go(SEC.l.hash)};
 
 /* ---------- Knöpfe ---------- */
 const home=k=>k==='v'?'vokabeln':SEC[k].hash;
@@ -337,13 +410,14 @@ $('startV').onclick=()=>{startMic();if(S.round?.k==='v')enter();else begin('v')}
 $('resumeBtn').onclick=()=>{if(S.round.k!=='l')startMic();enter()};
 $('lesStart').onclick=()=>{startMic();begin('g',+$('lesson').dataset.id)};
 $('lesBack').onclick=()=>section('g');
-$('items').onclick=e=>{const b=e.target.closest('[data-open]');if(!b)return;const id=+b.dataset.open;if(sec==='s'||sec==='d')startMic();
+$('items').onclick=e=>{if(e.target.closest('[data-own1]')){if(S.round?.text&&!S.round.over)return enter();return beginOwn()}const b=e.target.closest('[data-open]');if(!b)return;const id=+b.dataset.open;if(sec==='s'||sec==='d')startMic();
   if(S.round&&S.round.k===sec&&S.round.id===id&&sec!=='g')return enter();openItem(sec,id)};
 $('more').onclick=()=>{const {k,id}=last;if(k==='v'){startMic();return begin('v')}
-  if(k==='g'){history.replaceState(null,'','#'+SEC.g.hash);return openItem('g',id+1)}startMic();begin(k,id+1)};
+  if(k==='g'){history.replaceState(null,'','#'+SEC.g.hash);return openItem('g',id+1)}startMic();begin(k,nextId(k,id))};
 $('again').onclick=()=>{startMic();begin(last.k,last.id)};
 $('back').onclick=()=>go(home(last.k));
 $('quit').onclick=$('gapQuit').onclick=()=>{const k=S.round.k;if(k==='l'&&S.round.over)S.round=null;save();quiet();go(home(k))};
+$('lvs').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.lv=b.dataset.lv===''?'':+b.dataset.lv;if(S.round?.k==='v'){S.round=null;$('startV').textContent='Übung starten'}shown=100;save();list()};
 $('find').oninput=()=>{shown=100;list()};$('level').onchange=e=>{S.level=e.target.value;$('find').value='';shown=100;save();list()};
 $('moreWords').onclick=()=>{shown+=200;list()};
 $('form').onsubmit=e=>{e.preventDefault();answer([$('answer').value],false)};
@@ -363,7 +437,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data
   S.own[b.dataset.de]=S.own[b.dataset.de].filter(x=>x!==b.dataset.own);save();list()});
 addEventListener('hashchange',route);
 
-function valid(R){if(!R)return null;R.k??='v';if(R.k==='l')return TEXTS[R.id]?.sol.length===R.fill?.length?R:null;
+function valid(R){if(!R)return null;R.k??='v';if(R.k==='l'){const T=textOf(R);return T&&T.sol.length===R.fill?.length&&T.sol.every(x=>R.tiles.includes(x))&&(!T.rows||T.rows.every(r=>BY[r.w]))?R:null}
   return Array.isArray(R.q)&&R.q.length&&(R.k==='v'||SEC[R.k]?.items[R.id])&&R.q.every(x=>itemOf(R,x))?R:null}
 async function boot(d){
   await loading;
