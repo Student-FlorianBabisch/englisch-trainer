@@ -590,4 +590,238 @@ Am Satzende heißt too „auch“. „Auch nicht“ heißt <b>either</b>.
 ? There are too ___ cars. | many | much | lot | Cars kann man zählen: too many
 ! Das ist zu teuer. | {This/That/It} is too expensive.
 ! Wir haben genug Zeit. | We have {enough/got enough} time.
+## Zeiten vertiefen | Fragen und Verneinung im Present Perfect | Have you ever …? I haven't …
+Für die Frage stellst du <b>have</b> oder <b>has</b> nach vorn: <b>Have you seen</b> him? <b>Has she called</b>?
+Für die Verneinung hängst du not an: I <b>haven't</b> seen him. She <b>hasn't</b> called. Danach kommt immer die dritte Form.
+= Have you eaten? | Hast du schon gegessen?
+= Has he paid? | Hat er bezahlt?
+= We haven't seen the film. | Wir haben den Film nicht gesehen.
+? ___ you seen my glasses? | Have | Did | Has | Vor seen (dritte Form) steht have.
+? ___ she called you back? | Has | Have | Is | Bei he, she, it steht has.
+? I ___ finished yet. | haven't | don't | hasn't | Present Perfect verneint: haven't + dritte Form
+? He hasn't ___ breakfast. | had | have | having | Nach hasn't steht die dritte Form: have – had – had
+? Have they ___ home? | gone | went | go | Dritte Form von go: go – went – gone
+? – Have you paid? – Yes, I ___ . | have | did | paid | Die Kurzantwort nimmt das Wort aus der Frage auf: have
+! Hast du das Buch gelesen? | Have you read {the/this/that} book?
+! Ich habe sie nicht gesehen. | I have not seen {her/them}.
+## Zeiten vertiefen | ever, never, already, yet, just | Kleine Wörter beim Present Perfect
+<b>ever</b> = jemals, <b>never</b> = noch nie, <b>already</b> = schon, <b>just</b> = gerade eben. Sie stehen vor der dritten Form: I have <b>already</b> eaten.
+<b>yet</b> steht am Satzende. In Fragen heißt es „schon“, in Verneinungen „noch nicht“: Not <b>yet</b>.
+= Have you ever been to London? | Warst du schon einmal in London?
+= I've just arrived. | Ich bin gerade angekommen.
+= She hasn't called yet. | Sie hat noch nicht angerufen.
+? Have you ___ been to Italy? | ever | never | yet | schon einmal in einer Frage: ever
+? I have ___ eaten sushi. I don't like fish. | never | ever | yet | noch nie: never
+? He hasn't arrived ___ . | yet | already | just | noch nicht: not … yet am Satzende
+? We have ___ paid. Here is the receipt. | already | yet | ever | schon in einem Aussagesatz: already
+? The train has ___ left, one minute ago. | just | yet | ever | gerade eben: just
+? Have you finished ___ ? | yet | just | never | schon am Ende einer Frage: yet
+! Ich war noch nie in Amerika. | I have never been {to/in} {America/the USA/the US/the United States}.
+! Ich habe schon gegessen. | I {have already eaten/already ate/have eaten already}.
+## Zeiten vertiefen | Present Perfect oder Simple Past? | I have seen oder I saw
+Mit einer <b>genauen Zeit</b> in der Vergangenheit steht das Simple Past: I <b>saw</b> him <b>yesterday</b>. So auch bei last week, two days ago, in 2010 und bei when.
+Ohne genaue Zeit, oder wenn es bis jetzt wichtig ist, steht das Present Perfect: I <b>have seen</b> him. Im Deutschen heißt beides oft „ich habe gesehen“.
+= I lost my key yesterday. | Ich habe gestern meinen Schlüssel verloren.
+= I've lost my key. | Ich habe meinen Schlüssel verloren (und er ist noch weg).
+= When did you arrive? | Wann bist du angekommen?
+? I ___ her last week. | met | have met | meet | Last week ist eine genaue Zeit, also Simple Past.
+? She ___ to Paris three times in her life. | has been | was | is | Im ganzen Leben bis jetzt: Present Perfect
+? When ___ you buy this car? | did | have | do | When fragt nach einem Zeitpunkt, also did
+? We ___ here since 2015. | have lived | lived | live | Since heißt: bis heute, also Present Perfect
+? He ___ the house two days ago. | sold | has sold | sells | Ago gehört immer zum Simple Past.
+? Look! Somebody ___ the window. | has broken | breaks | was broken | Das Ergebnis sieht man jetzt: Present Perfect
+! Ich habe ihn gestern gesehen. | {I saw him yesterday/Yesterday I saw him}.
+! Hast du meinen Schlüssel gesehen? | Have you seen my {key/keys}?
+## Zeiten vertiefen | Present Perfect Continuous | I have been waiting for an hour
+Für etwas, das früher begann und <b>immer noch andauert</b>: <b>have/has been</b> + Verb mit <b>-ing</b>. Im Deutschen steht hier meist die Gegenwart mit „seit“ oder „schon“.
+Verben wie know, be, have (besitzen) oder like stehen auch hier ohne -ing: I <b>have known</b> her for years.
+= I've been waiting for an hour. | Ich warte seit einer Stunde.
+= It has been raining all day. | Es regnet schon den ganzen Tag.
+= How long have you been learning English? | Wie lange lernst du schon Englisch?
+? I have been ___ for two hours. | working | worked | work | Nach have been steht -ing.
+? She ___ been sleeping since ten. | has | is | was | Bei she: has been + -ing
+? It ___ since this morning. | has been raining | is raining | rains | Es begann früher und dauert an: has been raining
+? How long have you ___ here? | been sitting | sitting | been sit | have + been + -ing
+? I have ___ her for ten years. | known | been knowing | knew | Know steht nicht in der -ing-Form.
+? We've been waiting ___ an hour. | for | since | ago | Eine Dauer: for an hour
+! Ich lerne seit zwei Jahren Englisch. | I have been {learning/studying} English for {two years/2 years}.
+! Wie lange wartest du schon? | How long have you {been waiting/waited}?
+## Zeiten vertiefen | Past Perfect | I had already left
+Wenn du von der Vergangenheit erzählst und etwas <b>noch früher</b> passiert war: <b>had</b> + dritte Form. Had bleibt bei allen Personen gleich.
+Das spätere Ereignis steht im Simple Past: When I <b>arrived</b>, the train <b>had left</b>.
+= The film had already started. | Der Film hatte schon angefangen.
+= I was tired because I hadn't slept. | Ich war müde, weil ich nicht geschlafen hatte.
+= Had you met him before? | Hattest du ihn vorher schon getroffen?
+? When we arrived, the bus ___ left. | had | has | was | Erst fuhr der Bus ab, dann kamen wir an: had left
+? She had ___ her bag at home. | forgotten | forgot | forget | had + dritte Form: forget – forgot – forgotten
+? He was hungry because he ___ eaten. | hadn't | hasn't | didn't | Vorher nicht gegessen: hadn't eaten
+? I knew the town because I ___ there before. | had been | have been | am | Noch vor dem knew: had been
+? ___ they eaten before you came? | Had | Have | Did | Frage in der Vorvergangenheit: Had they eaten …?
+? After he had paid, he ___ . | left | has left | leaves | Das spätere Ereignis steht im Simple Past.
+! Der Zug war schon abgefahren. | The train had already {left/departed/gone}.
+! Ich hatte meinen Schlüssel vergessen. | I had forgotten my {key/keys}.
+## Zeiten vertiefen | I was cooking when he called | Die beiden Vergangenheiten zusammen
+Was gerade <b>im Gange war</b>, steht mit was/were + -ing. Was <b>plötzlich dazwischenkam</b>, steht im Simple Past.
+Nach <b>while</b> (während) steht oft die -ing-Form, nach <b>when</b> (als) oft das kurze Ereignis.
+= I was cooking when he called. | Ich kochte gerade, als er anrief.
+= While we were walking, it started to rain. | Während wir spazieren gingen, fing es an zu regnen.
+? I was sleeping when the phone ___ . | rang | was ringing | rings | Das kurze Ereignis: Simple Past von ring
+? While she ___ , the lights went out. | was reading | read | reads | Im Gange: was reading
+? They ___ when we arrived. | were having dinner | have dinner | are having dinner | Sie waren mitten beim Essen: were having
+? I ___ my leg while I was skiing. | broke | was breaking | have broken | Ein kurzes Ereignis: broke
+? What were you ___ at eight? | doing | do | did | were you + -ing
+? He fell ___ he was running. | while | during | for | während vor einem Satz: while
+! Ich habe geschlafen, als du angerufen hast. | {I was {sleeping/asleep} when you {called/phoned/rang}/When you {called/phoned/rang}[,] I was {sleeping/asleep}}.
+! Was hast du gemacht, als es passierte? | What were you doing when {it/that} happened?
+## Zeiten vertiefen | will oder going to? | Spontan oder schon geplant
+<b>going to</b>: Der Plan stand schon vorher fest, oder man sieht, was gleich passiert. <b>will</b>: Man entscheidet es jetzt, verspricht etwas oder vermutet.
+I'm <b>going to</b> visit Anna tomorrow (geplant). The phone is ringing. I'<b>ll</b> get it (spontan).
+= I'm going to buy a car. I've saved enough. | Ich werde ein Auto kaufen. Ich habe genug gespart.
+= It's cold. I'll close the window. | Es ist kalt. Ich mache das Fenster zu.
+= Look at the clouds! It's going to rain. | Schau die Wolken an! Es wird gleich regnen.
+? The door bell! I ___ open it. | will | am going to | going to | Gerade erst entschieden: will
+? We have tickets. We ___ see a musical. | are going to | will to | going | Karten sind da, also geplant: going to
+? Look out! That glass ___ fall! | is going to | will to | goes to | Man sieht es schon kommen: going to
+? I promise I ___ call you. | will | am going | going to | Ein Versprechen: will
+? I think she ___ win. | will | is going | wills | Eine Vermutung mit I think: will
+? What ___ you going to do tomorrow? | are | will | do | Zu going to gehört be: are you going to
+! Ich helfe dir! (spontan) | I will help you.
+! Wir wollen ein Haus kaufen. (geplant) | We are going to buy a house.
+## Zeiten vertiefen | Zukunft mit der Gegenwart | I'm meeting Anna tomorrow
+Für <b>feste Verabredungen</b> nimmt man oft be + -ing mit einer Zeitangabe: I'm <b>meeting</b> Anna tomorrow.
+Für <b>Fahrpläne und Programme</b> steht die einfache Gegenwart: The train <b>leaves</b> at eight. Auch nach when, before und after steht kein will: when I <b>get</b> home.
+= We're flying to Rome on Friday. | Wir fliegen am Freitag nach Rom.
+= The film starts at eight. | Der Film fängt um acht an.
+= I'll call you when I get home. | Ich rufe dich an, wenn ich zu Hause bin.
+? I ___ the doctor tomorrow at ten. | am seeing | see | saw | Ein fester Termin: be + -ing
+? The train ___ at 7:15 every morning. | leaves | is leaving | leave | Fahrplan: einfache Gegenwart
+? I'll call you when I ___ there. | get | will get | got | Nach when steht für die Zukunft die Gegenwart.
+? What ___ you doing tonight? | are | do | will | Verabredungen: are you doing
+? We ___ dinner with Tom on Saturday. | are having | have had | having | Verabredet: are having
+? Please wait until she ___ back. | comes | will come | come | Nach until steht die Gegenwart.
+! Ich treffe morgen meine Schwester. | {I am {meeting/seeing} my sister tomorrow/Tomorrow I am {meeting/seeing} my sister}.
+! Der Zug fährt um neun Uhr ab. | The train {leaves/departs} at nine [o'clock].
+## Zeiten vertiefen | Fragen und Verneinung in der Zukunft | Will you …? I won't … Are you going to …?
+Bei will: <b>Will</b> you come? I <b>won't</b> come. Won't ist die Kurzform von will not.
+Bei going to stellst du be um oder verneinst es: <b>Are</b> you going to come? I'm <b>not</b> going to come.
+= Will you help me? | Hilfst du mir?
+= It won't take long. | Es wird nicht lange dauern.
+= Is she going to sell the car? | Hat sie vor, das Auto zu verkaufen?
+? ___ you be at home tonight? | Will | Do | Are | Frage mit be in der Zukunft: Will you be …?
+? Don't worry, it ___ hurt. | won't | don't | isn't | wird nicht: won't + Grundform
+? ___ he going to call us? | Is | Will | Does | Zu going to gehört be: Is he going to …?
+? They ___ going to move. They like their flat. | aren't | won't | don't | going to verneint: aren't going to
+? – Will she come? – No, she ___ . | won't | doesn't | isn't | Kurzantwort mit dem Wort aus der Frage: won't
+? When will you ___ back? | be | are | being | Nach will steht die Grundform be.
+! Ich werde es nicht vergessen. | I {will not/am not going to} forget {it/that/this}.
+! Was wirst du morgen machen? | What {will you do/are you going to do/are you doing/will you be doing} tomorrow?
+## Zeiten vertiefen | Was in der Zukunft gerade läuft | Future Continuous und Future Perfect
+<b>will be</b> + -ing: Etwas wird zu einem Zeitpunkt <b>gerade im Gange</b> sein. At ten I <b>will be sleeping</b>.
+<b>will have</b> + dritte Form: Etwas wird bis dahin <b>schon fertig</b> sein. By Friday I <b>will have finished</b>. Diese Form brauchst du selten, aber du solltest sie erkennen.
+= This time tomorrow I'll be sitting on the plane. | Morgen um diese Zeit sitze ich im Flugzeug.
+= She will have left by then. | Bis dahin wird sie schon weg sein.
+? At nine tonight I will be ___ TV. | watching | watch | watched | will be + -ing
+? Don't call at eight. We will ___ dinner. | be having | having | be have | will + be + -ing
+? By next year he will have ___ school. | finished | finish | finishing | will have + dritte Form
+? This time tomorrow we ___ on the beach. | will be lying | lie | have lain | Morgen gerade im Gange: will be lying
+? I will have ___ the letter by six. | written | wrote | write | Dritte Form: write – wrote – written
+? She'll be ___ for you at the station. | waiting | wait | waited | will be + -ing: waiting
+! Um zehn werde ich gerade schlafen. | {I will be sleeping at ten/At ten[,] I will be sleeping} [o'clock].
+! Ich werde auf dich warten. | I will {be waiting/wait} for you.
+## Zeiten vertiefen | Unregelmäßige Verben 3 | Die dritte Form: been, done, eaten, written
+Nach <b>have</b>, <b>had</b> und im Passiv brauchst du die <b>dritte Form</b>. Viele enden auf -en: eat – ate – <b>eaten</b>, write – wrote – <b>written</b>, speak – spoke – <b>spoken</b>.
+Andere wechseln den Vokal: drink – drank – <b>drunk</b>, sing – sang – <b>sung</b>, begin – began – <b>begun</b>. Alle Formen kannst du im Bereich „Verben“ üben.
+= I have never flown. | Ich bin noch nie geflogen.
+= Who has drunk my coffee? | Wer hat meinen Kaffee getrunken?
+= She has done everything. | Sie hat alles gemacht.
+? He has ___ a letter. | written | wrote | writed | write – wrote – written
+? I've ___ my homework. | done | did | do | do – did – done
+? Have you ever ___ a horse? | ridden | rode | rided | ride – rode – ridden
+? She has ___ too much wine. | drunk | drank | drinked | drink – drank – drunk
+? We have ___ to him. | spoken | spoke | speaked | speak – spoke – spoken
+? The film has ___ . | begun | began | beginned | begin – began – begun
+! Ich habe den Brief geschrieben. | I {have written/wrote} the letter.
+! Hast du das Brot gegessen? | {Have you eaten/Did you eat} the bread?
+## Zeiten vertiefen | Alle Zeiten im Überblick | An den Signalwörtern erkennen
+every day → I <b>work</b>. now → I <b>am working</b>. yesterday → I <b>worked</b>. at eight yesterday → I <b>was working</b>.
+already, never → I <b>have worked</b>. for two hours → I <b>have been working</b>. before that → I <b>had worked</b>. tomorrow → I <b>will work</b> oder I'm <b>going to work</b>.
+= She works every day, but she isn't working now. | Sie arbeitet jeden Tag, aber gerade arbeitet sie nicht.
+= I worked there last year, and I've never worked harder. | Ich habe dort letztes Jahr gearbeitet und noch nie härter gearbeitet.
+? My mother ___ every morning. | walks | is walking | walked just | every morning: einfache Gegenwart
+? Be quiet, the baby ___ . | is sleeping | sleeps | slept | Gerade jetzt: Verlaufsform
+? We ___ to Spain in 2019. | went | have gone | go | Genaue Jahreszahl: Simple Past
+? I ___ already read this book. | have | am | was | already: Present Perfect mit have
+? They ___ dinner when I called. | were cooking | cook | have cooked | Damals gerade im Gange: were cooking
+? Tomorrow it ___ . | will rain | rained | has rained | tomorrow: Zukunft
+! Ich arbeite gerade. | I am working [{now/right now/at the moment}].
+! Sie hat gestern gearbeitet. | {She worked yesterday/Yesterday she worked}.
+## Verben | Was wäre, wenn | If I had time, I would come
+Für etwas Unwirkliches: nach <b>if</b> steht die Vergangenheit, im anderen Teil <b>would</b> + Grundform. If I <b>had</b> time, I <b>would come</b>.
+Nach if steht kein would. Statt if I was sagt man gern <b>if I were</b>: If I were you … (An deiner Stelle …).
+= If I had more money, I would travel. | Wenn ich mehr Geld hätte, würde ich reisen.
+= If I were you, I'd ask him. | An deiner Stelle würde ich ihn fragen.
+= What would you do? | Was würdest du tun?
+? If I ___ rich, I would buy a boat. | were | would be | am | Nach if steht die Vergangenheit.
+? If she had a car, she ___ visit us. | would | will | had | Im zweiten Teil: would + Grundform
+? If we ___ more time, we would stay. | had | have | would have | Nach if: Vergangenheit had
+? I would ___ you if I could. | help | helped | to help | Nach would steht die Grundform.
+? What would you ___ if you won? | do | did | doing | Nach would steht die Grundform.
+? If I ___ you, I would stay at home. | were | will be | am | An deiner Stelle: If I were you
+! Wenn ich Zeit hätte, würde ich kommen. | {If I had time[,] I would come/I would come if I had time}.
+! Ich würde das nicht machen. | I would not do {that/this/it}.
+## Verben | Was gewesen wäre | If I had known, I would have called
+Wenn es <b>zu spät</b> ist, etwas zu ändern: If I <b>had known</b>, I <b>would have called</b>. Nach if steht had + dritte Form, danach would have + dritte Form.
+Ähnlich: I <b>should have</b> asked (Ich hätte fragen sollen) und I <b>could have</b> helped (Ich hätte helfen können).
+= If I had known, I would have come. | Wenn ich das gewusst hätte, wäre ich gekommen.
+= You should have told me. | Du hättest es mir sagen sollen.
+? If you had called, I would ___ come. | have | had | has | would have + dritte Form
+? If I had ___ that, I would have told you. | known | knew | know | had + dritte Form: known
+? I ___ have asked you. Sorry! | should | shall | must to | Ich hätte fragen sollen: should have
+? We could have ___ the bus. | taken | took | take | could have + dritte Form
+? She would have ___ if she had had time. | come | came | coming | Dritte Form: come – came – come
+? If it ___ rained, we would have gone out. | hadn't | wouldn't | didn't | Nach if: had oder hadn't + dritte Form
+! Du hättest mich anrufen sollen. | You should have {called/phoned/rung} me.
+! Ich hätte dir geholfen. | I would have helped you.
+## Verben | Das Passiv in anderen Zeiten | was built, has been sold, will be sent
+Das Passiv besteht aus <b>be</b> und der dritten Form. Die Zeit steckt nur in be: It <b>is</b> made. It <b>was</b> made. It <b>has been</b> made. It <b>will be</b> made.
+Nach can, must und should steht <b>be</b>: It <b>can be</b> repaired. Wer es tut, steht mit <b>by</b>.
+= This house was built in 1920. | Dieses Haus wurde 1920 gebaut.
+= My bike has been stolen. | Mein Fahrrad ist gestohlen worden.
+= You will be called. | Sie werden angerufen.
+? The church ___ built in 1850. | was | is | has | Vergangenheit: was + dritte Form
+? The letter will ___ sent tomorrow. | be | is | been | Nach will steht die Grundform be.
+? My car has ___ repaired. | been | be | was | Nach has steht been.
+? This can't be ___ . | changed | change | changing | be + dritte Form
+? The song was written ___ John Lennon. | by | from | of | von einer Person gemacht: by
+? The windows ___ cleaned last week. | were | was | are | Mehrzahl in der Vergangenheit: were
+! Das Haus wurde 1950 gebaut. | {The/This} house was built in {1950/nineteen fifty}.
+! Mein Handy wurde gestohlen. | My {phone/mobile/mobile phone/cell phone/cellphone} {was/has been/got} stolen.
+## Satzbau | Erzählen, was jemand gesagt hat | She said that she was tired
+Nach <b>said</b> rückt die Zeit einen Schritt zurück: „I <b>am</b> tired.“ She said she <b>was</b> tired. Aus have wird had, aus will wird <b>would</b>, aus can wird <b>could</b>.
+<b>say</b> steht ohne Person, <b>tell</b> mit Person: She <b>said</b> … She <b>told me</b> … That darf wegfallen.
+= He said he was ill. | Er sagte, er sei krank.
+= She told me that she would come. | Sie sagte mir, dass sie kommt.
+= They said they had no time. | Sie sagten, sie hätten keine Zeit.
+? „I am busy.“ He said he ___ busy. | was | is being | be | am rückt zurück: was
+? „I will help.“ She said she ___ help. | would | wants | is | will rückt zurück: would
+? He ___ me that he was tired. | told | said | spoke | Mit Person (me): told
+? She ___ that she liked it. | said | told | talked | Ohne Person: said
+? „I can't swim.“ He said he ___ swim. | couldn't | can | wouldn't to | can't rückt zurück: couldn't
+? She asked me where I ___ . | lived | do live | did I live | Nach where steht hier die normale Reihenfolge: I lived
+! Er sagte, dass er müde ist. | He {said/told me} [that] he {was/is} tired.
+! Sie sagte, sie würde kommen. | She {said/told me} [that] she {would come/was coming}.
+## Satzbau | …, oder? …, nicht wahr? | isn't it? don't you?
+Das deutsche „oder?“ wiederholt im Englischen das <b>Hilfsverb</b>: It <b>is</b> cold, <b>isn't it</b>? Aussage positiv, Anhängsel negativ, und umgekehrt: You <b>aren't</b> tired, <b>are you</b>?
+Ohne Hilfsverb nimmt man do, does oder did: You <b>like</b> tea, <b>don't you</b>? Ganz einfach geht auch: …, <b>right</b>?
+= It's nice here, isn't it? | Es ist schön hier, oder?
+= You live in Berlin, don't you? | Du wohnst in Berlin, nicht wahr?
+= She can't come, can she? | Sie kann nicht kommen, oder?
+? It's cold today, ___ it? | isn't | doesn't | is | is wird zu isn't
+? You like coffee, ___ you? | don't | aren't | do | like ohne Hilfsverb: don't you
+? She can swim, ___ she? | can't | doesn't | isn't | can wird zu can't
+? You aren't angry, ___ you? | are | aren't | do | Aussage negativ, Anhängsel positiv
+? He went home, ___ he? | didn't | doesn't | wasn't | went ist Vergangenheit: didn't he
+? They have left, ___ they? | haven't | don't | didn't | have left: haven't they
+! Es ist schön, oder? | It is {nice/beautiful/lovely/pretty}, {isn't it/right}?
+! Du kommst morgen, oder? | {You are coming tomorrow[,] {aren't you/right}/You will come tomorrow[,] {won't you/right}}?
 `;

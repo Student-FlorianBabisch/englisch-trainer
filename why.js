@@ -322,4 +322,123 @@ Lange Wörter steigert man mit more, nicht mit -er. | „Most“ heißt am meist
 „Either“ heißt auch nicht, hier mag er es aber. | „Neither“ verneint, hier mag er es aber.
 In verneinten Sätzen heißt auch nicht too, sondern either. | „Also“ stünde vor dem Verb, und am Ende heißt es either.
 „Much“ steht bei Dingen, die man nicht zählen kann. | „Too lot“ gibt es nicht.
+## Fragen und Verneinung im Present Perfect
+Nach did steht die Grundform: Did you see …? | Has steht nur bei he, she, it.
+Have steht bei I, you, we, they. | Is called hieße: Sie wird angerufen oder heißt.
+Nach don't steht die Grundform, nicht finished. | Hasn't steht nur bei he, she, it.
+Have ist die Grundform, hier braucht man die dritte Form. | Die -ing-Form steht nach be, nicht nach hasn't.
+Went ist die Vergangenheit und steht ohne have. | Go ist die Grundform, sie steht nach do oder did.
+Did passt nur zu einer Frage mit did. | Die Kurzantwort besteht nur aus have, ohne paid.
+## ever, never, already, yet, just
+Never verneint und passt nicht in eine einfache Frage. | Yet steht am Satzende.
+Ever allein heißt jemals und steht in Fragen. | Yet steht am Satzende und braucht not.
+Already heißt schon und steht nicht in Verneinungen. | Just heißt gerade eben und steht vor der dritten Form.
+Yet braucht eine Frage oder not und steht am Ende. | Ever heißt jemals und steht in Fragen.
+Yet steht am Satzende. | Ever heißt jemals.
+Just steht vor finished, nicht am Ende. | Never steht vor der dritten Form und verneint.
+## Present Perfect oder Simple Past?
+Mit last week steht kein Present Perfect. | Meet ist Gegenwart, last week ist aber vorbei.
+Was braucht eine abgeschlossene Zeit wie last year. | Is been to gibt es nicht, und is ist Gegenwart.
+Bei when steht kein Present Perfect. | Do fragt nach der Gegenwart, der Kauf ist vorbei.
+Lived hieße, dass ihr nicht mehr hier wohnt, und passt nicht zu since. | Im Deutschen steht hier Gegenwart, im Englischen bei since nicht.
+Mit ago steht nie das Present Perfect. | Sells ist Gegenwart, es ist aber zwei Tage her.
+Breaks hieße, dass es regelmäßig passiert. | Was broken hieße, dass jemand zerbrochen wurde.
+## Present Perfect Continuous
+Have been worked gibt es so nicht, nach been steht -ing. | Work ist die Grundform, nach been steht -ing.
+Is been gibt es nicht. | Was been gibt es nicht.
+Is raining steht ohne since. | Rains steht für Regelmäßiges, nicht mit since.
+Zwischen have und sitting fehlt been. | Nach been braucht sit die Endung -ing.
+Know ist ein Zustand und steht ohne -ing. | Knew ist die Vergangenheit, nach have steht known.
+Since steht vor einem Zeitpunkt, etwa since eight. | Ago heißt vor und gehört zum Simple Past.
+## Past Perfect
+Has gehört zu jetzt, hier ist alles vorbei. | Bei leave bildet man die Vorvergangenheit mit had, nicht mit be.
+Forgot steht ohne had. | Forget ist die Grundform.
+Hasn't passt nicht zu was. | Nach didn't steht die Grundform eat.
+Have been gehört zu jetzt, knew ist Vergangenheit. | Am ist Gegenwart.
+Have passt nicht zu came. | Nach did steht die Grundform eat.
+Has left gehört zu jetzt. | Leaves ist Gegenwart.
+## I was cooking when he called
+Das Klingeln unterbricht den Schlaf, also Simple Past. | Rings ist Gegenwart.
+Das Lesen dauerte an, darum passt nach while die -ing-Form. | Reads ist Gegenwart.
+Have ist Gegenwart, arrived aber Vergangenheit. | Are gehört zu jetzt, arrived ist Vergangenheit.
+Das Brechen dauert nicht an. | Mit while I was … steht Simple Past, nicht Present Perfect.
+Nach were steht -ing, die Grundform steht nach did. | Did ist die Vergangenheit, nach were steht -ing.
+During steht vor einem Nomen, etwa during the match. | For steht vor einer Dauer.
+## will oder going to?
+Das hast du nicht vorher geplant. | Vor going to fehlt am.
+Nach will steht kein to. | Going allein reicht nicht, es heißt are going to.
+Nach will steht kein to. | Goes to hieße: geht zu.
+Am going braucht noch to. | Vor going to fehlt am.
+Is going braucht noch to. | Will bekommt nie ein -s.
+Will und going to stehen nicht zusammen. | Vor going to steht eine Form von be, nicht do.
+## Zukunft mit der Gegenwart
+See allein klingt nach Gewohnheit, nicht nach einem Termin. | Saw ist Vergangenheit.
+Bei every morning steht die einfache Gegenwart. | Bei the train (it) braucht leave ein -s.
+Nach when steht hier kein will. | Got ist Vergangenheit.
+Nach do stünde die Grundform, nicht doing. | Nach will stünde die Grundform, nicht doing.
+Have had heißt, es ist schon passiert. | Vor having fehlt are.
+Nach until steht hier kein will. | Bei she braucht come ein -s.
+## Fragen und Verneinung in der Zukunft
+Do steht nicht vor be. | Are you be gibt es nicht.
+Bei it hieße es doesn't, und das ist Gegenwart. | Nach isn't steht keine Grundform.
+Will und going to stehen nicht zusammen. | Vor going to steht be, nicht do.
+Won't steht ohne going to. | Don't steht nicht vor going to.
+Doesn't gehört zu einer Frage mit does. | Isn't gehört zu einer Frage mit is.
+Are ist gebeugt, nach will steht die Grundform. | Being passt nicht nach will.
+## Was in der Zukunft gerade läuft
+Nach be steht hier -ing. | Watched passt nur nach will have.
+Zwischen will und having fehlt be. | Nach be braucht have die Endung -ing.
+Nach have steht die dritte Form, nicht die Grundform. | Die -ing-Form steht nach will be.
+Lie steht für Gewohnheiten. | Have lain blickt zurück, nicht nach vorn.
+Wrote ist die Vergangenheit und steht ohne have. | Write ist die Grundform.
+Nach be steht hier -ing. | Waited passt nur nach will have.
+## Unregelmäßige Verben 3
+Wrote steht ohne has. | Write ist unregelmäßig und bekommt kein -ed.
+Did steht ohne have. | Do ist die Grundform.
+Rode steht ohne have. | Ride ist unregelmäßig und bekommt kein -ed.
+Drank steht ohne has. | Drink ist unregelmäßig und bekommt kein -ed.
+Spoke steht ohne have. | Speak ist unregelmäßig und bekommt kein -ed.
+Began steht ohne has. | Begin ist unregelmäßig und bekommt kein -ed.
+## Alle Zeiten im Überblick
+Is walking heißt, sie geht gerade jetzt. | Walked just gibt es nicht, und every morning ist eine Gewohnheit.
+Sleeps hieße, dass es regelmäßig schläft. | Slept ist vorbei, das Baby schläft aber jetzt.
+Mit einer Jahreszahl steht kein Present Perfect. | Go ist Gegenwart.
+Am bildet kein Perfekt. | Was bildet kein Perfekt.
+Cook ist Gegenwart, called aber Vergangenheit. | Have cooked gehört zu jetzt, nicht zu when I called.
+Rained ist Vergangenheit. | Has rained heißt, es hat schon geregnet.
+## Was wäre, wenn
+Nach if steht kein would. | Am ist Gegenwart, gemeint ist aber etwas Unwirkliches.
+Will steht bei Dingen, die wirklich passieren können. | Had visit gibt es nicht.
+Have passt zu will, nicht zu would. | Nach if steht kein would.
+Helped ist Vergangenheit, nach would steht die Grundform. | Nach would steht kein to.
+Did steht nicht nach would. | Doing braucht eine Form von be davor.
+Nach if steht hier kein will. | Am ist Gegenwart, gemeint ist aber etwas Unwirkliches.
+## Was gewesen wäre
+Nach would steht die Grundform have. | Nach would steht die Grundform have, nicht has.
+Knew steht ohne had. | Know ist die Grundform.
+Shall have sagt man hier nicht. | Nach must steht kein to.
+Took steht ohne have. | Take ist die Grundform.
+Came steht ohne have. | Coming passt nicht nach would have.
+Nach if steht kein would. | Nach didn't steht die Grundform rain.
+## Das Passiv in anderen Zeiten
+Is ist Gegenwart, 1850 ist lange her. | Has built hieße, die Kirche hat selbst gebaut.
+Is ist gebeugt, nach will steht be. | Been braucht have davor.
+Be steht nach will oder can. | Was steht nie nach has.
+Change ist die Grundform. | Changing ist die -ing-Form, im Passiv steht die dritte Form.
+From heißt aus oder von einem Ort. | Of heißt von im Sinn von gehören zu.
+Was steht bei der Einzahl. | Are ist Gegenwart, last week ist vorbei.
+## Erzählen, was jemand gesagt hat
+Is being passt nicht zu einem Zustand. | Be ist die Grundform und muss gebeugt werden.
+Nach wants müsste to stehen. | Nach is steht keine Grundform.
+Said steht ohne Person: He said that … | Spoke steht mit to: He spoke to me.
+Told braucht eine Person: She told me … | Talked that gibt es nicht.
+Can hieße das Gegenteil. | Nach wouldn't steht kein to, und es hieße: wollte nicht.
+In der indirekten Frage steht kein do. | Die Reihenfolge ist wie im Aussagesatz, ohne did.
+## …, oder? …, nicht wahr?
+Im Satz steht is, nicht does. | Nach einer positiven Aussage ist das Anhängsel negativ.
+Aren't gehört zu are, im Satz steht aber like. | Nach einer positiven Aussage ist das Anhängsel negativ.
+Im Satz steht can, also kein does. | Im Satz steht can, also kein is.
+Nach einer negativen Aussage ist es positiv. | Im Satz steht aren't, also kein do.
+Doesn't ist Gegenwart. | Wasn't gehört zu was, nicht zu went.
+Have ist hier Hilfsverb und wird wiederholt. | Didn't gehört zum Simple Past.
 `;
