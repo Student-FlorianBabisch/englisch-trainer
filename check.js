@@ -46,8 +46,8 @@ function expand(p){
     alts.push(out);return alts.flat()};
   return seq('');
 }
-const tidy=(t,de)=>{t=t.replace(/\s+/g,' ').replace(/ ([,.?!])/g,'$1').trim();t=t[0].toUpperCase()+t.slice(1).replace(/[.]$/,'');
-  t=t.replace(/^(Yes|No|Excuse me|Good morning|Good evening|Great|Okay)(?= (?!problem|worries)[A-Za-z])/,'$1,').replace(/^Thank you(?= (?!very|so|for)[a-z])/,'Thank you,').replace(/(\w) (thank you|thanks)( and you)?$/i,(m,a,b,c)=>a+', '+b.toLowerCase()+(c?'. And you':'')).replace(/([.?!]) ([a-z])/g,(m,a,b)=>a+' '+b.toUpperCase());
+const tidy=(t,de)=>{t=t.replace(/\b(do|does|did|can) not\b/gi,(m,a)=>a.toLowerCase()==='can'?a+"'t":a+"n't").replace(/\s+/g,' ').replace(/ ([,.?!])/g,'$1').trim();t=t[0].toUpperCase()+t.slice(1).replace(/[.]$/,'');
+  t=t.replace(/^(Yes|No|Excuse me|Good morning|Good evening|Great|Okay)(?= (?!problem|worries|way)[A-Za-z])/,'$1,').replace(/^Thank you(?= (?!very|so|for)[a-z])/,'Thank you,').replace(/(\w) (thank you|thanks)( and you)?$/i,(m,a,b,c)=>a+', '+b.toLowerCase()+(c?'. And you':'')).replace(/([.?!]) ([a-z])/g,(m,a,b)=>a+' '+b.toUpperCase());
   if(/bitte/i.test(de)&&!/please/i.test(t)&&!/^(here|there you go|no,)/i.test(t))t=t.replace(/([?!]?)$/,', please$1');
   const e=de.trim().slice(-1);return /[.?!]$/.test(t)?t:t+(/[?!]/.test(e)?e:'.')};
 

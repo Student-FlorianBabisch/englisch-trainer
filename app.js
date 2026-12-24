@@ -27,7 +27,7 @@ const LESSONS=blocks(GRAMMAR).map(({head:[group,name,sub],lines})=>{
     else L.text.push(l)}
   const why=REASONS[name];L.q.filter(q=>q.opts).forEach((q,i)=>q.why=['',...(why?.[i]||[])]);
   return L});
-const TOPICS=blocks(SENT).map(({head,lines})=>({name:head[0],q:lines.map(l=>{const [de,p]=l.split(' | ');return long(de,p)})}));
+const TOPICS=blocks(SENT).map(({head,lines})=>({name:head[0],group:head[1],q:lines.map(l=>{const [de,p]=l.split(' | ');return long(de,p)})}));
 const TALKS=blocks(DIALOGS).map(({head:[name,sub,who,group],lines})=>{
   const turns=lines.map(l=>{const [a,b]=l.slice(2).split(' | ');return l[0]==='<'?{en:a,de:b}:{me:true,item:long(a,b)}});
   return{name,sub,who,group,turns,q:turns.filter(t=>t.me).map(t=>t.item)}});
