@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Englisch üben</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Englisch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2456c7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1d45" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(atkinson-hyperlegible-latin-400-normal.woff2)}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(atkinson-hyperlegible-latin-700-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#2456c7,#0c1d45);--deep:light-dark(#1b439f,#081430);--on:#fff;--soft:light-dark(#dbe6ff,#b9c9f2);
+--card:light-dark(#fff,#1c3470);--ink:light-dark(#14213f,#f3f6ff);--mute:light-dark(#56617c,#b3c0e2);--line:light-dark(#d5dced,#3a5191);
+--tint:light-dark(#e8eefc,#2a4486);--sun:#ffcb3d;--sunlow:#d79c00;--sunink:#1d2540;
+--ok:light-dark(#c9f2cf,#14573a);--okink:light-dark(#0c5a2a,#d5ffe0);--again:light-dark(#ffe2c2,#6b3d12);--againink:light-dark(#7d3b00,#ffe6cc);--no:light-dark(#ffd3d6,#6d1f31);--noink:light-dark(#96122a,#ffe0e4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--on);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0}
+p{margin:0}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+.main{background:var(--sun);color:var(--sunink);font-weight:700;border-radius:18px;padding:14px 26px;font-size:20px;box-shadow:0 5px 0 var(--sunlow)}
+.main:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sunlow)}
+.ghost{border:2px solid currentColor;border-radius:18px;padding:12px 18px;font-weight:700}
+.text{text-decoration:underline;text-underline-offset:4px;padding:8px 12px}
+/* start */
+.wait main{visibility:hidden}
+.hello{padding-block:34px 22px}.hello p{color:var(--soft);font-size:20px}
+.menu{display:grid;gap:16px;padding-bottom:36px}
+.menu a,.menu button{display:grid;grid-template-columns:1fr;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border-radius:26px;padding:20px;text-decoration:none;box-shadow:0 7px 0 var(--deep)}
+.menu a:active{transform:translateY(4px);box-shadow:0 3px 0 var(--deep)}
+.menu h2{font-size:25px}.menu p{color:var(--mute)}
+.demo{min-height:62px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:20px;font-weight:700}
+.demo span{background:var(--tint);border-radius:12px;padding:8px 13px}
+.demo .y{background:var(--sun);color:var(--sunink)}.demo .g{background:var(--ok);color:var(--okink)}
+.demo .slot{background:none;border:2px dashed var(--mute);min-width:74px;min-height:44px}
+.demo .l{border-radius:18px 18px 18px 4px}.demo .r{border-radius:18px 18px 4px 18px;margin-left:auto}
+#resume{padding-bottom:20px}#resume button{width:100%}
+.src{color:var(--soft);font-size:15px;padding-block:0 40px;max-width:70ch}.src a{color:inherit}
+.head{padding-block:14px 26px}.head p{color:var(--soft);font-size:19px}
+.up{display:inline-flex;align-items:center;gap:8px;color:var(--on);text-decoration:none;min-height:48px;font-weight:700;padding:0}
+.setup{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-top:18px}
+.setup label{flex:1 1 240px;font-weight:700}
+select{appearance:none;font:inherit;width:100%;min-height:56px;border-radius:16px;border:0;background:var(--card);color:var(--ink);padding:10px 14px;font-size:19px;margin-top:6px;display:block}
+select{background:var(--card) no-repeat right 18px center/14px;background-image:linear-gradient(45deg,#0000 50%,currentColor 50%),linear-gradient(-45deg,#0000 50%,currentColor 50%);background-size:8px 8px;background-position:right 26px center,right 18px center;padding-right:46px}.setup .main{flex:1 1 200px}
+.sheet{background:var(--card);color:var(--ink);padding-block:26px 60px;min-height:70vh}
+#items h2{font-size:22px;margin:26px 0 4px}#items h2:first-child{margin-top:0}
+#items ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:36px}
+#items li{border-bottom:1px solid var(--line)}
+#items button{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 0}
+#items span{flex:1}#items b{font-size:20px}
+#items i{flex:none;font-style:normal;font-size:16px;color:var(--mute);white-space:nowrap}#items i.ok{background:var(--ok);color:var(--okink);border-radius:10px;padding:4px 10px}
+#lesson .sheet p{max-width:62ch;margin-bottom:14px;font-size:20px}#lesEx{margin:18px 0 28px;max-width:640px}
+#lesEx li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}#lesEx li>span{flex:1}#lesEx b{font-size:20px}
+.list{background:var(--card);color:var(--ink);padding-block:32px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.list .know{color:var(--mute)}
+input{width:100%;min-height:54px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;font-size:20px}
+input::placeholder{color:var(--mute);opacity:1}
+#find{max-width:360px}
+.list h3{font-size:19px;margin:28px 0 4px}
+ul{list-style:none;margin:0;padding:0}
+#words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}
+#words li,#missed li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+#words li>span,#missed li>span{flex:1}
+li small{display:block;color:var(--mute);font-size:16px}
+.say{flex:none;width:48px;border-radius:50%;display:grid;place-items:center}
+.say svg{width:26px;height:26px}
+.own{color:var(--okink);background:var(--ok);border-radius:10px;padding:4px 10px;margin:4px 6px 0 0;font-size:16px;min-height:36px}
+/* übung */
+#play{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:560px;padding-block:14px 20px}
+.top{display:flex;align-items:center;gap:12px}
+.top button{width:48px;font-size:30px;line-height:1}
+.track{flex:1;height:16px;border-radius:9px;background:var(--deep);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;background:var(--sun);transition:width .3s}
+#play h2{margin:12px 0 0}
+#box{flex:1;display:flex;flex-direction:column}.deck{flex:1;display:grid;place-items:center;padding:34px 0 22px}
+.stack{position:relative;width:min(100%,370px)}
+.stack::before,.stack::after{content:"";position:absolute;height:60px;border-radius:28px;background:var(--card)}
+.stack::before{inset:-11px 14px auto;opacity:.6}.stack::after{inset:-21px 30px auto;opacity:.3}
+.stack.last::before,.stack.last::after{display:none}
+#card{position:relative;z-index:1;min-height:270px;border-radius:28px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px 18px;gap:8px;box-shadow:0 8px 0 var(--deep)}
+#card.ok{background:var(--ok);color:var(--okink)}#card.again{background:var(--again);color:var(--againink)}#card.no{background:var(--no);color:var(--noink)}
+#box.run::after{content:"";display:block;height:5px;margin:0 28px 10px;border-radius:3px;background:var(--on);opacity:.6;transform-origin:left;animation:left var(--t) linear forwards}
+@keyframes left{to{transform:scaleX(0)}}
+#mic.on svg{animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.18)}}
+#word{font-size:clamp(32px,9vw,42px);line-height:1.12;font-weight:700;overflow-wrap:anywhere}
+#hint{font-size:19px}
+#also{font-size:18px;line-height:1.4}
+#msg{min-height:54px;display:grid;place-items:center;text-align:center;color:#fff;font-size:19px;margin-bottom:10px}
+.row{display:flex;gap:12px}.row .main{flex:1}
+#mic{display:grid;place-items:center;min-height:68px}
+#mic svg{width:32px;height:32px}
+#mic.on{background:#fff}
+.foot{text-align:center;margin-top:10px}
+#ask form{display:grid;gap:12px}
+#done{max-width:640px;padding-block:48px}
+#done .score{white-space:nowrap;font-size:clamp(52px,16vw,96px);line-height:1;font-weight:700;color:var(--sun)}
+#done .panel{background:var(--card);color:var(--ink);border-radius:26px;padding:20px;margin:24px 0}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+@media(min-width:760px){.menu{grid-template-columns:repeat(6,1fr)}.menu a{grid-column:span 2;align-content:space-between}.menu a:nth-child(-n+2){grid-column:span 3}.hello{padding-block:56px 30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#mic.on svg{animation:none}}
+#card.long #word{font-size:clamp(25px,7vw,32px);line-height:1.25}#card.long{min-height:230px}
+.blank{display:inline-block;width:3.2em;border-bottom:4px solid var(--sunlow);height:.9em}
+#opts{display:grid;gap:12px}.opt{background:var(--card);color:var(--ink);border-radius:18px;font-weight:700;font-size:21px;min-height:58px;padding:10px 16px;box-shadow:0 5px 0 var(--deep)}.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+/* gespräch */
+#talk{flex:1;display:flex;flex-direction:column;padding:6px 0 10px;min-height:0}
+.whois{display:flex;justify-content:space-between;align-items:center;color:var(--soft)}.whois .text{padding-inline:0}
+#chat{flex:1 1 260px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:4px 2px 8px}
+#chat>:first-child{margin-top:auto}
+.them,.me{display:flex;align-items:center;gap:4px;max-width:94%}
+.them>div,.me>div{border-radius:22px;padding:12px 16px;background:var(--card);color:var(--ink)}
+.them>div{border-bottom-left-radius:5px}.me{align-self:flex-end;flex-direction:row-reverse}.me>div{border-bottom-right-radius:5px;background:var(--deep);color:#fff}
+.them b,.me b{font-size:20px;line-height:1.3}.them small,.me small{display:block;font-size:16px;opacity:.85}
+.me.now>div{background:var(--sun);color:var(--sunink)}.me.ok>div{background:var(--ok);color:var(--okink)}.me.no>div{background:var(--no);color:var(--noink)}
+/* lückentext */
+#gap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:680px;padding-block:14px 0}
+#gap h2{flex:1}
+.page{background:var(--card);color:var(--ink);border-radius:26px;padding:20px 18px;margin:14px 0;box-shadow:0 7px 0 var(--deep)}
+#gapText{font-size:21px;line-height:2.15}
+.gap{display:inline-grid;place-items:center;min-width:88px;min-height:40px;line-height:1.2;border-radius:12px;border:2px dashed var(--mute);background:var(--tint);padding:2px 10px;margin:0 2px;vertical-align:middle;font-weight:700;color:inherit}
+.gap.full{border-style:solid;border-color:var(--line);touch-action:none;cursor:grab}.gap.sel,.gap.over{border:2px solid var(--sunlow);background:var(--sun);color:var(--sunink)}
+.gap.ok{background:var(--ok);color:var(--okink);border-color:transparent;opacity:1}.gap.no{background:var(--no);color:var(--noink);border-color:currentColor}
+.tray{position:sticky;bottom:0;margin-top:auto;background:var(--bg);padding:10px 0 16px}
+#gapMsg{text-align:center;min-height:30px;font-size:18px;margin-bottom:8px}
+#tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px}
+.tile{background:var(--sun);color:var(--sunink);font-weight:700;font-size:20px;border-radius:14px;min-height:48px;padding:8px 16px;box-shadow:0 4px 0 var(--sunlow);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tile:disabled,.lift{opacity:.25;box-shadow:none}.ghost-tile{position:fixed;left:0;top:0;z-index:9;pointer-events:none;display:grid;place-items:center;box-shadow:0 10px 22px #0006}
+.main:disabled{background:var(--deep);color:var(--soft);box-shadow:none}
+#gapDe{color:var(--mute);border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+@media(max-height:760px),(max-width:380px){.tray{padding:8px 0 10px}#gapMsg{font-size:16px;min-height:24px;margin-bottom:6px}#tiles{gap:8px;margin-bottom:10px}.tile{font-size:18px;min-height:44px;padding:6px 11px}.tray .row>*{min-height:48px;padding-block:8px}}
+/* Aussparung und Leiste beim Start vom Startbildschirm */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#play,#gap{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+</style></head><body class="wait">
+<main id="start">
+ <div class="wrap hello"><h1>Englisch üben</h1><p>Was möchtest du heute machen?</p></div>
+ <div class="wrap" id="resume"><button class="main" id="resumeBtn">Weitermachen: <span id="resumeName"></span></button></div>
+ <nav class="wrap menu" aria-label="Bereiche">
+  <a href="#vokabeln"><div class="demo" aria-hidden="true"><span>schießen</span><span class="g">shoot</span><span class="g">kick</span></div><div><h2>Vokabeln</h2><p id="p-v"></p></div></a>
+  <a href="#gespraeche"><div class="demo" aria-hidden="true"><span class="l">What can I get you?</span><span class="r y">A coffee, please.</span></div><div><h2>Gespräche</h2><p id="p-d"></p></div></a>
+  <a href="#grammatik"><div class="demo" aria-hidden="true"><span>I go</span><span>she go<u>es</u></span></div><div><h2>Grammatik</h2><p id="p-g"></p></div></a>
+  <a href="#lueckentext"><div class="demo" aria-hidden="true">I<span class="slot"></span>up at 7<span class="y">wake</span></div><div><h2>Lückentext</h2><p id="p-l"></p></div></a>
+  <a href="#saetze"><div class="demo" aria-hidden="true"><span>Wo ist der Bahnhof?</span></div><div><h2>Sätze übersetzen</h2><p id="p-s"></p></div></a>
+ </nav>
+ <div class="wrap" id="partial" hidden><p class="src">Die große Wortliste konnte nicht geladen werden. Lade die Seite neu, sobald du wieder Internet hast.</p></div>
+ <div class="wrap"><p class="src">Ein Teil der Wortliste stammt aus dem <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">Ding-Wörterbuch</a> der TU Chemnitz (Frank Richter, <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">GPL 2 oder neuer</a>), bearbeitet. Die Reihenfolge richtet sich nach <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> (CC BY-SA 4.0) aus OpenSubtitles.</p></div>
+</main>
+<main id="vocab" hidden>
+ <div class="wrap head"><a class="up" href="#" data-go=""><span aria-hidden="true">←</span> Übersicht</a><h1>Vokabeln</h1><p>Sag oder tippe das englische Wort. Jede richtige Übersetzung zählt.</p>
+  <div class="setup"><label>Welche Wörter?<select id="level"></select></label><button class="main" id="startV">Übung starten</button></div></div>
+ <section class="list"><div class="wrap">
+  <div class="bar"><div><h2 id="count"></h2><p class="know" id="known"></p></div>
+  <input id="find" type="search" placeholder="Wort suchen" aria-label="Wort suchen" autocomplete="off"></div>
+  <ul id="words"></ul><div class="acts"><button class="ghost" id="moreWords">Mehr anzeigen</button></div></div></section>
+</main>
+<main id="section" hidden>
+ <div class="wrap head"><a class="up" href="#" data-go=""><span aria-hidden="true">←</span> Übersicht</a><h1 id="secTitle"></h1><p id="secIntro"></p></div>
+ <section class="sheet"><div class="wrap" id="items"></div></section>
+</main>
+<main id="lesson" hidden>
+ <div class="wrap head"><button class="up" id="lesBack"><span aria-hidden="true">←</span> Alle Lektionen</button><h1 id="lesTitle"></h1><p id="lesSub"></p></div>
+ <section class="sheet"><div class="wrap"><div id="lesText"></div><ul id="lesEx"></ul><button class="main" id="lesStart">Übungen starten</button></div></section>
+</main>
+<main id="play" class="wrap" hidden>
+ <div class="top"><button id="quit" aria-label="Übung beenden">×</button><div class="track" role="progressbar" aria-label="Fortschritt" id="track"><i id="fill"></i></div></div>
+ <h2 id="task"></h2>
+ <div id="box"><div class="deck" id="deck"><div class="stack" id="stack"><div id="card"><div id="word"></div><div id="hint"></div><div id="also"></div></div></div></div>
+ <div id="talk"><div class="whois"><span id="who"></span><button class="text" id="de"></button></div><div id="chat"></div></div></div>
+ <div id="msg" role="status" aria-live="polite"></div>
+ <div id="ask">
+  <div id="opts"></div>
+  <div class="row" id="voice"><button class="main" id="mic" aria-label="Antwort sprechen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button class="ghost" id="show1">Lösung zeigen</button></div>
+  <form id="form"><input id="answer" aria-label="Deine Antwort auf Englisch" placeholder="Englisches Wort" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" enterkeyhint="done"><div class="row"><button class="main">Prüfen</button><button type="button" class="ghost" id="show2">Lösung zeigen</button></div></form>
+  <div class="foot" id="foot"><button class="text" id="mode"></button></div>
+ </div>
+ <div id="after"><div class="row"><button class="ghost" id="hear">Anhören</button><button class="main" id="next">Weiter</button></div>
+  <div class="foot"><button class="text" id="hold"></button><button class="text" id="mine">Meine Antwort war auch richtig</button></div></div>
+</main>
+<main id="gap" class="wrap" hidden>
+ <div class="top"><button id="gapQuit" aria-label="Lückentext beenden">×</button><h2 id="gapTitle"></h2></div>
+ <div class="page"><div id="gapText" lang="en"></div><p id="gapDe"></p></div>
+ <div class="tray"><p id="gapMsg" role="status" aria-live="polite"></p><div id="tiles" lang="en"></div>
+  <div class="row"><button class="ghost" id="gapShow">Lösung zeigen</button><button class="main" id="gapCheck">Prüfen</button><button class="ghost" id="gapHear">Anhören</button><button class="main" id="gapNext"></button></div></div>
+</main>
+<main id="done" class="wrap" hidden>
+ <h1>Geschafft!</h1><p class="score" id="score"></p><p id="scoretext"></p>
+ <div class="panel" id="panel"><h2 id="panelTitle"></h2><ul id="missed"></ul></div>
+ <div class="acts"><button class="main" id="more"></button><button class="ghost" id="again">Noch einmal</button><button class="ghost" id="back">Zur Übersicht</button></div>
+</main>
+<script src="words.js"></script>
+<script src="check.js"></script>
+<script src="grammar.js"></script>
+<script src="gaps.js"></script>
+<script src="sentences.js"></script>
+<script src="dialogs.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+</script>
+</body></html>
