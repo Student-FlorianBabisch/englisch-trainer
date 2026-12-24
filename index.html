@@ -142,6 +142,7 @@ li small{display:block;color:var(--mute);font-size:16px}
 .main:disabled{background:var(--deep);color:var(--soft);box-shadow:none}
 #gapDe{color:var(--mute);border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 @media(max-height:760px),(max-width:380px){.tray{padding:8px 0 10px}#gapMsg{font-size:16px;min-height:24px;margin-bottom:6px}#tiles{gap:8px;margin-bottom:10px}.tile{font-size:18px;min-height:44px;padding:6px 11px}.tray .row>*{min-height:48px;padding-block:8px}}
+.hello #ver{font-size:14px;padding:6px 0 0!important}#micLog summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}#micText{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--on);background:var(--deep);border-radius:14px;padding:12px;user-select:text;-webkit-user-select:text}#start .src{padding-bottom:12px}
 /* sicherheitsstufen */
 .lv{flex:none;font-style:normal;font-size:15px;font-weight:700;border-radius:10px;padding:3px 9px;white-space:nowrap;background:var(--tint);color:var(--ink)}
 .lv.unsicher{background:var(--no);color:var(--noink)}.lv.geht{background:var(--again);color:var(--againink)}.lv.sitzt{background:var(--ok);color:var(--okink)}
@@ -157,7 +158,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #play,#gap{min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 </style></head><body class="wait">
 <main id="start">
- <div class="wrap hello"><h1>Englisch üben</h1><p>Was möchtest du heute machen?</p></div>
+ <div class="wrap hello"><h1>Englisch üben</h1><p>Was möchtest du heute machen?</p><p class="src" id="ver">Version 24.12., 19:21 Uhr</p></div>
  <div class="wrap" id="resume"><button class="main" id="resumeBtn">Weitermachen: <span id="resumeName"></span></button></div>
  <nav class="wrap menu" aria-label="Bereiche">
   <a href="#vokabeln"><div class="demo" aria-hidden="true"><span>schießen</span><span class="g">shoot</span><span class="g">kick</span></div><div><h2>Vokabeln</h2><p id="p-v"></p><div id="p-lv" hidden></div></div></a>
@@ -167,7 +168,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   <a href="#saetze"><div class="demo" aria-hidden="true"><span>Wo ist der Bahnhof?</span></div><div><h2>Sätze übersetzen</h2><p id="p-s"></p></div></a>
  </nav>
  <div class="wrap" id="partial" hidden><p class="src">Die große Wortliste konnte nicht geladen werden. Lade die Seite neu, sobald du wieder Internet hast.</p></div>
- <div class="wrap"><p class="src">Ein Teil der Wortliste stammt aus dem <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">Ding-Wörterbuch</a> der TU Chemnitz (Frank Richter, <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">GPL 2 oder neuer</a>), bearbeitet. Die Reihenfolge richtet sich nach <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> (CC BY-SA 4.0) aus OpenSubtitles.</p><p class="src" id="ver">Version 24.12., 19:11 Uhr</p></div>
+ <div class="wrap"><p class="src">Ein Teil der Wortliste stammt aus dem <a href="https://dict.tu-chemnitz.de/" target="_blank" rel="noopener">Ding-Wörterbuch</a> der TU Chemnitz (Frank Richter, <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank" rel="noopener">GPL 2 oder neuer</a>), bearbeitet. Die Reihenfolge richtet sich nach <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">FrequencyWords</a> (CC BY-SA 4.0) aus OpenSubtitles.</p><details class="src" id="micLog"><summary>Mikrofon-Protokoll</summary><pre id="micText"></pre><button class="ghost" id="micReset">Mikrofon zurücksetzen</button></details></div>
 </main>
 <main id="vocab" hidden>
  <div class="wrap head"><a class="up" href="#" data-go=""><span aria-hidden="true">←</span> Übersicht</a><h1>Vokabeln</h1><p>Sag oder tippe das englische Wort. Jede richtige Übersetzung zählt.</p>

@@ -247,7 +247,10 @@ function resume(){
 }
 const showTime=(R,r)=>{const w=cur();if(R.k==='d')return 3200+(lastReply(R)?lastReply(R).en.length*90:0)+(r.kind==='ok'?0:2500);
   if(w.opts)return r.kind==='ok'?2600:Math.max(8000,4000+$('also').textContent.length*70);if(R.k==='g'&&r.kind!=='ok')return 10000;if(w.long)return r.kind==='ok'?1700:6000;return r.kind==='ok'?1000:3500};
-function auto(after){clearTimeout(timer);clearTimeout(ready);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(!r||held)return;const ms=showTime(R,r),key=r.kind==='again'&&R.q.length<2?0:1;timer=setTimeout(next,ms);
+function auto(after){clearTimeout(timer);clearTimeout(ready);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(!r||held)return;const ms=showTime(R,r),key=r.kind==='again'&&R.q.length<2?0:1;
+  // Die nächste Karte kommt erst, wenn das Mikrofon offen ist, höchstens 1,2 s später
+  const voice=!typing&&Voice.on&&(R.q.length>1||!key)&&!itemOf(R,R.q[key]).opts,late=Date.now()+ms+1200,go=()=>{if(!voice||Voice.live||Date.now()>late)next();else timer=setTimeout(go,40)};
+  timer=setTimeout(go,ms);
   if(!typing&&(R.q.length>1||!key)&&!itemOf(R,R.q[key]).opts)ready=setTimeout(()=>Voice.prepare(),after?0:Math.max(0,ms-900))}
 // Beim Anhören bleibt die Karte stehen, bis alles vorgelesen ist
 function play(t){const R=S.round,at=R?.res;clearTimeout(timer);clearTimeout(ready);$('box').classList.remove('run');Voice.mute();
@@ -415,8 +418,8 @@ $('gapNext').onclick=()=>{const own=!!S.round.text,id=own?0:nextId('l',S.round.i
 const home=k=>k==='v'?'vokabeln':SEC[k].hash;
 // Beim ersten Tippen einmal stumm ausgeben, sonst erlaubt das iPhone später keine Sprachausgabe ohne Tippen
 let unlocked=!Voice.ios;
-const startMic=()=>{if(typing)return;Voice.start(unlocked);if(!unlocked){unlocked=true;silent()}};
-document.addEventListener('click',e=>{if(!unlocked&&!e.target.closest('#startV,#resumeBtn,#lesStart,#items,#mic,#mode,#more,#again')){unlocked=true;silent()}});
+const startMic=()=>{if(!typing)Voice.start(true)};
+document.addEventListener('click',()=>{if(!unlocked&&!Voice.on){unlocked=true;silent()}});
 $('startV').onclick=()=>{startMic();if(S.round?.k==='v')enter();else begin('v')};
 $('resumeBtn').onclick=()=>{if(S.round.k!=='l')startMic();enter()};
 $('lesStart').onclick=()=>{startMic();begin('g',+$('lesson').dataset.id)};
@@ -447,6 +450,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data
   if(b.dataset.say)return play(b.dataset.say);
   S.own[b.dataset.de]=S.own[b.dataset.de].filter(x=>x!==b.dataset.own);save();list()});
 addEventListener('hashchange',route);
+// Mikrofon-Protokoll auf der Startseite
+$('micLog').ontoggle=()=>{$('micText').textContent=Voice.report()};
+$('micReset').onclick=()=>{Voice.reset();$('micText').textContent=Voice.report()};
 
 function valid(R){if(!R)return null;R.k??='v';if(R.k==='l'){const T=textOf(R);return T&&T.sol.length===R.fill?.length&&T.sol.every(x=>R.tiles.includes(x))&&(!T.rows||T.rows.every(r=>BY[r.w]))?R:null}
   return Array.isArray(R.q)&&R.q.length&&(R.k==='v'||SEC[R.k]?.items[R.id])&&R.q.every(x=>itemOf(R,x))?R:null}
