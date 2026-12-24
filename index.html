@@ -95,11 +95,12 @@ li small{display:block;color:var(--mute);font-size:16px}
 #card.ok{background:var(--ok);color:var(--okink)}#card.again{background:var(--again);color:var(--againink)}#card.no{background:var(--no);color:var(--noink)}
 #box.run::after{content:"";display:block;height:5px;margin:0 28px 10px;border-radius:3px;background:var(--on);opacity:.6;transform-origin:left;animation:left var(--t) linear forwards}
 @keyframes left{to{transform:scaleX(0)}}
-#mic.on svg{animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.18)}}
+#mic.wait{opacity:.6}#mic.on:not(.wait) svg{animation:beat 1.4s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.18)}}
 #word{font-size:clamp(32px,9vw,42px);line-height:1.12;font-weight:700;overflow-wrap:anywhere}
 #hint{font-size:19px}
 #also{font-size:18px;line-height:1.4}
-#msg{min-height:54px;display:grid;place-items:center;text-align:center;color:#fff;font-size:19px;margin-bottom:10px}
+#msg,#ask,#after,.top,#task{flex:none}
+#msg{min-height:56px;padding:4px 0 12px;text-align:center;color:#fff;font-size:18px;line-height:1.35;overflow-wrap:anywhere;text-wrap:balance}
 .row{display:flex;gap:12px}.row .main{flex:1}
 #mic{display:grid;place-items:center;min-height:68px}
 #mic svg{width:32px;height:32px}

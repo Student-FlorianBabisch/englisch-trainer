@@ -108,7 +108,7 @@ function check(w,given,spoken){
     let hit=all.find(f=>f[0]===g); if(hit)return{hit:hit[1]};
     // Statt des Beispielnamens darf man auch den eigenen Namen sagen
     hit=all.find(f=>/ (sabine|schmidt)\b/.test(f[0])&&new RegExp('^'+f[0].replace(/ (sabine|schmidt)/,' [a-z]+( [a-z]+)?')+'$').test(g));if(hit)return{hit:hit[1]};
-    if(spoken){const e=ear(g);hit=all.find(f=>{const t=ear(f[0]);return t===e||t.split(' ').length>2&&e.endsWith(' '+t)});return hit?{hit:hit[1]}:null}
+    if(spoken){const e=ear(g);hit=all.find(f=>{const t=ear(f[0]);return t===e||t.split(' ').length>2&&e.endsWith(' '+t)})||all.find(f=>heardLine(e,ear(f[0])));return hit?{hit:hit[1]}:null}
     const a=g.split(' ');
     hit=all.find(f=>{const b=f[0].split(' ');let n=0;return a.length===b.length&&a.every((x,i)=>x===b[i]||(++n<3&&b[i].length>3&&!KNOWN.has(x)&&oneOff(b[i],x)))});
     return hit?{hit:hit[1],typo:true}:null;
@@ -116,7 +116,7 @@ function check(w,given,spoken){
   const g=norm(given); if(!g)return null;
   const all=accepted(w);
   let hit=all.find(t=>norm(t)===g); if(hit)return{hit};
-  if(spoken){hit=all.find(t=>(SAME[norm(t)]||[]).includes(g));return hit?{hit}:null}
+  if(spoken){hit=all.find(t=>(SAME[norm(t)]||[]).includes(g))||all.find(t=>heardWord(g,norm(t)));return hit?{hit}:null}
   if(!KNOWN.has(g)){hit=all.find(t=>norm(t).length>=5&&oneOff(norm(t),g));if(hit)return{hit,typo:true}}
   return null;
 }
@@ -132,16 +132,23 @@ function nearest(w,given){
 
 /* ---------- Vorlesen ---------- */
 const canSay='speechSynthesis' in window;
-function speak(t,done){const lang='en-US';
-  let over=false;const end=()=>{if(!over){over=true;clearTimeout(wd);done?.()}};
-  const wd=setTimeout(end,canSay?1800+t.length*110:0);
-  if(canSay)try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.85;
-    const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch{end()}
+let voiceNow=null; // Verweis halten, sonst bricht die Ausgabe in manchen Browsern ab
+function speak(t,done){
+  let over=false,started=false,tries=0;const me={},end=()=>{if(!over){over=true;clearTimeout(wd);if(voiceNow===me)done?.()}};
+  voiceNow=me;const wd=setTimeout(end,canSay?6000+t.length*110:0);if(!canSay)return;
+  const say=()=>{if(over||voiceNow!==me)return;tries++;try{
+    const u=me.u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith('en-US'));
+    u.lang='en-US';u.rate=.85;u.volume=1;if(v)u.voice=v;u.onstart=()=>{started=true};u.onend=()=>{if(me.u===u)end()};u.onerror=()=>{if(me.u===u&&(started||tries>1))end()};
+    speechSynthesis.resume?.();speechSynthesis.speak(u);
+    // Bleibt die Ausgabe hängen, einmal neu versuchen
+    setTimeout(()=>{if(!started&&!over&&tries<2&&voiceNow===me){me.u=null;speechSynthesis.cancel();setTimeout(say,150)}},900)}catch{end()}};
+  // Direkt nach cancel() verschluckt das iPhone die nächste Ausgabe
+  Voice.free(()=>{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(say,150)}else say()});
 }
 // Die App spricht nie von selbst. Das iPhone braucht vor dem Zuhören aber eine Sprachausgabe (siehe voice.js), deshalb hier eine stumme.
-function silent(done){let over=false;const end=()=>{if(!over){over=true;clearTimeout(wd);done?.()}},wd=setTimeout(end,canSay?700:0);
+function silent(done){let over=false;const end=()=>{if(!over){over=true;clearTimeout(wd);done?.()}},wd=setTimeout(()=>{if(voiceNow===null)hush();end()},canSay?700:0);voiceNow=null;
   if(canSay)try{const u=new SpeechSynthesisUtterance('.');u.volume=0;u.lang='en-US';u.onend=u.onerror=end;speechSynthesis.speak(u)}catch{end()}}
-const hush=()=>{if(canSay)try{speechSynthesis.cancel()}catch{}};
+const hush=()=>{voiceNow=null;if(canSay)try{speechSynthesis.cancel()}catch{}};
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="${esc(t)} anhören">${icon}</button>`:'';
 const line=e=>esc(e.t)+(e.n?` (${esc(e.n)})`:'');
@@ -150,7 +157,7 @@ const line=e=>esc(e.t)+(e.n?` (${esc(e.n)})`:'');
 const VIEWS=['start','vocab','section','lesson','play','gap','done'];
 function view(v){for(const i of VIEWS)$(i).hidden=i!==v;scrollTo(0,0)}
 const go=h=>{const x=h?'#'+h:'';if(location.hash===x)route();else if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}};
-function quiet(){Voice.stop();clearTimeout(timer);hush()}
+function quiet(){Voice.stop();clearTimeout(timer);clearTimeout(ready);hush()}
 function route(){
   const h=location.hash.slice(1);
   if(h==='uebung'){if(S.round)return resume();return go('')}
@@ -221,7 +228,7 @@ function pick(){
 }
 
 /* ---------- Übung ---------- */
-let typing=true,timer=0,held=false;
+let typing=true,timer=0,ready=0,noteNow='',held=false;
 const itemOf=(R,key)=>R.k==='v'?BY[key]:SEC[R.k].items[R.id].q[key];
 const cur=()=>itemOf(S.round,S.round.q[0]);
 function begin(k,id=0){
@@ -240,15 +247,19 @@ function resume(){
 }
 const showTime=(R,r)=>{const w=cur();if(R.k==='d')return 3200+(lastReply(R)?lastReply(R).en.length*90:0)+(r.kind==='ok'?0:2500);
   if(w.opts)return r.kind==='ok'?2600:Math.max(8000,4000+$('also').textContent.length*70);if(R.k==='g'&&r.kind!=='ok')return 10000;if(w.long)return r.kind==='ok'?2600:6500;return r.kind==='ok'?1700:4200};
-function auto(){clearTimeout(timer);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(r&&!held)timer=setTimeout(next,showTime(R,r))}
+function auto(){clearTimeout(timer);clearTimeout(ready);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(!r||held)return;const ms=showTime(R,r),key=r.kind==='again'&&R.q.length<2?0:1;timer=setTimeout(next,ms);
+  if(!typing&&(R.q.length>1||!key)&&!itemOf(R,R.q[key]).opts)ready=setTimeout(()=>Voice.prepare(),ms-900)}
+// Beim Anhören bleibt die Karte stehen, bis alles vorgelesen ist
+function play(t){const R=S.round,at=R?.res;clearTimeout(timer);clearTimeout(ready);$('box').classList.remove('run');Voice.mute();
+  speak(t,()=>{if(!R||R!==S.round||$('play').hidden||R.k==='l')return;if(R.res){if(R.res===at)auto()}else if(!typing&&!cur().opts)arm()})}
 const saying=()=>S.round?.k==='v'?'das englische Wort':S.round?.k==='d'?'deine Antwort auf Englisch':'den Satz auf Englisch';
-const mic=(s,m)=>{$('mic').classList.toggle('on',s!=='off');$('mic').ariaPressed=s!=='off';const R=S.round;if(!R||R.k==='l'||R.res||typing||$('play').hidden||cur().opts)return;$('msg').textContent=m||(s==='wait'?'Einen Moment …':s==='on'?`Ich höre zu. Sag ${saying()}.`:`Tippe auf das Mikrofon und sag ${saying()}.`)};
-Voice.use({state:mic,silent,hear(alts,end){
-  if(!S.round||S.round.res||S.round.k==='l'||cur().opts)return true;
+const mic=(s,m)=>{$('mic').classList.toggle('on',s!=='off');$('mic').classList.toggle('wait',s==='wait');$('mic').ariaPressed=s!=='off';const R=S.round;if(!R||R.k==='l'||!R.q.length||R.res||typing||$('play').hidden||cur().opts)return;$('msg').textContent=m||s!=='off'&&noteNow||(s==='wait'?'Einen Moment …':s==='on'?`Ich höre zu. Sag ${saying()}.`:`Tippe auf das Mikrofon und sag ${saying()}.`)};
+Voice.use({state:mic,silent,partial(alts){if(!S.round?.q.length||S.round.res)return false;const w=cur(),n=w.long?normS:norm,all=w.long?forms(w).map(f=>f[0]):accepted(w).map(norm);return alts.some(t=>{const g=n(t);return g&&all.some(f=>f.startsWith(g+' '))})},hear(alts,end){
+  if(!S.round||S.round.res||S.round.k==='l'||!S.round.q.length||cur().opts)return true;
   const w=cur();
   if(end||alts.some(t=>check(w,t,true))){answer(alts,true);return true}
   $('msg').textContent=alts[0];return false}});
-const arm=()=>{const w=cur();Voice.arm(w.long?2400:1300,!!w.long)};
+const arm=()=>Voice.arm(!!cur().long);
 
 /* Gesprächsverlauf */
 const turnNo=R=>R.done;
@@ -269,7 +280,7 @@ function drawChat(R){
 }
 
 function draw(note='',fresh=false){
-  const R=S.round,w=cur(),r=R.res,chat=R.k==='d',isOpt=!!w.opts;
+  noteNow=note;const R=S.round,w=cur(),r=R.res,chat=R.k==='d',isOpt=!!w.opts;
   $('fill').style.width=100*R.done/R.n+'%';
   const tr=$('track');tr.ariaValueNow=R.done;tr.ariaValueMin=0;tr.ariaValueMax=R.n;
   $('task').textContent=TASK[R.k]||(chat?TALKS[R.id].name:isOpt?'Was passt in die Lücke?':'Übersetze den Satz');
@@ -324,7 +335,7 @@ function answer(texts,spoken){
 }
 const miss=g=>finish(S.round.k==='d'||S.round.missed.includes(S.round.q[0])?'no':'again',g);
 function next(){
-  const R=S.round,r=R?.res;if(!r)return;clearTimeout(timer);hush();const key=R.q.shift(),first=!R.missed.includes(key),good=r.kind==='ok'&&first;
+  const R=S.round,r=R?.res;if(!r)return;clearTimeout(timer);clearTimeout(ready);hush();const key=R.q.shift(),first=!R.missed.includes(key),good=r.kind==='ok'&&first;
   if(r.kind==='again'){R.missed.push(key);R.q.push(key)}
   else{R.done++;if(good)R.good++;else if(first)R.missed.push(key)}
   if(R.k==='d')R.said.push(r.show);
@@ -335,7 +346,7 @@ function next(){
   if(R.q.length)draw();else over();
 }
 function over(){
-  const R=S.round;quiet();S.round=null;
+  const R=S.round;S.round=null;quiet();
   if(R.k!=='v'){const p=prog(R.k,R.id);if(p.best==null||R.good/R.n>=p.best/p.n){p.best=R.good;p.n=R.n}setProg(R.k,R.id,p)}
   save();view('done');last={k:R.k,id:R.id};
   $('score').textContent=`${R.good} von ${R.n}`;
@@ -423,12 +434,12 @@ $('next').onclick=next;$('mic').onclick=()=>{if(Voice.on)Voice.stop();else{hush(
 $('hold').onclick=()=>{held=!held;$('hold').textContent=held?'Automatisch weiter':'Anhalten';auto()};
 $('de').onclick=()=>{S.hideDe=!S.hideDe;save();drawChat(S.round)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Voice.on)Voice.stop()});
-$('hear').onclick=()=>speak(S.round.res.show);
+$('hear').onclick=()=>play(S.round.res.show);
 $('mode').onclick=()=>{typing=!typing;S.typing=typing;save();if(typing)Voice.stop();else startMic();draw()};
 $('mine').onclick=()=>{const R=S.round,de=cur().de,g=R.res.given.trim();S.own[de]=[...new Set([...(S.own[de]||[]),g])];finish('ok',g,g)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data-own],[data-go]');if(!b)return;
   if(b.dataset.go!=null)return go(b.dataset.go);
-  if(b.dataset.say){Voice.mute();const R=S.round;speak(b.dataset.say,()=>{if(R&&R===S.round&&!$('play').hidden&&!R.res&&!typing&&!cur().opts)arm()});return}
+  if(b.dataset.say)return play(b.dataset.say);
   S.own[b.dataset.de]=S.own[b.dataset.de].filter(x=>x!==b.dataset.own);save();list()});
 addEventListener('hashchange',route);
 

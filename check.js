@@ -50,3 +50,28 @@ const tidy=(t,de)=>{t=t.replace(/\s+/g,' ').replace(/ ([,.?!])/g,'$1').trim();t=
   t=t.replace(/^(Yes|No|Excuse me|Good morning|Good evening|Great|Okay)(?= (?!problem|worries)[A-Za-z])/,'$1,').replace(/^Thank you(?= (?!very|so|for)[a-z])/,'Thank you,').replace(/(\w) (thank you|thanks)( and you)?$/i,(m,a,b,c)=>a+', '+b.toLowerCase()+(c?'. And you':'')).replace(/([.?!]) ([a-z])/g,(m,a,b)=>a+' '+b.toUpperCase());
   if(/bitte/i.test(de)&&!/please/i.test(t)&&!/^(here|there you go|no,)/i.test(t))t=t.replace(/([?!]?)$/,', please$1');
   const e=de.trim().slice(-1);return /[.?!]$/.test(t)?t:t+(/[?!]/.test(e)?e:'.')};
+
+/* ---------- Gesprochenes großzügiger vergleichen ---------- */
+// Klangbild: gleiche oder für die Erkennung kaum unterscheidbare Laute fallen zusammen (ship/sheep, bed/bet, wine/vine)
+const FOLD=new Map();
+const fold=w=>{let r=FOLD.get(w);if(r!=null)return r;
+  r=w.toLowerCase().replace(/[^a-z]/g,'').replace(/^(kn|gn|pn)/,'n').replace(/^wr/,'r').replace(/^ps/,'s').replace(/mb$/,'m').replace(/^wh(?=o)/,'h').replace(/wh/g,'w')
+   .replace(/igh/g,'I').replace(/(ough|augh)t/g,'Ot').replace(/ph/g,'f').replace(/tch|ch/g,'C').replace(/sh|(?<=.)ti(?=on)|ci(?=a|ous)/g,'S').replace(/th/g,'s').replace(/dg|j/g,'C')
+   .replace(/c(?=[eiy])/g,'s').replace(/ck|c|q/g,'k').replace(/x/g,'ks')
+   .replace(/([aiou])([bdfgklmnprstvzCS])e(s?)$/,(m,v,c,s)=>v.toUpperCase()+c+s).replace(/ai|ay|ey|eigh/g,'A').replace(/ow|ou/g,'W').replace(/oa/g,'O').replace(/oo|ew|ue/g,'u').replace(/ee|ea|ie/g,'i').replace(/^(.{1,2})y$/,'$1I').replace(/y$/,'i')
+   .replace(/v|w/g,'v').replace(/z/g,'s').replace(/(.)\1+/g,'$1').replace(/d$/,'t').replace(/b$/,'p').replace(/g$/,'k').replace(/v$/,'f');
+  FOLD.set(w,r);return r};
+const alike=(a,b)=>{if(a===b)return true;const x=fold(a),y=fold(b);if(x.length<2)return false;return x===y||x.length>4&&(x+'s'===y||y+'s'===x)};
+// Einzelwort: Füllwörter drumherum, getrennt geschriebene oder ähnlich klingende Wörter gelten
+function heardWord(g,t){
+  if(g.replace(/ /g,'')===t.replace(/ /g,''))return true;
+  const a=g.split(' '),b=t.split(' ');
+  if(t.length>2&&a.length<=b.length+3&&!a.includes('not')&&(' '+g+' ').includes(' '+t+' '))return true;
+  return a.length===b.length&&a.every((x,i)=>x===b[i]||!BASIC.has(x)&&!BASIC.has(b[i])&&alike(x,b[i]));
+}
+// Satz: gleich viele Wörter, höchstens jedes fünfte klingt nur ähnlich. Kleine Wörter und Verbformen müssen stimmen.
+function heardLine(g,t){
+  const a=g.split(' '),b=t.split(' ');if(a.length!==b.length||a.length<3)return a.join('')===b.join('');
+  let n=0;const max=Math.max(1,a.length/5|0);
+  return a.every((x,i)=>x===b[i]||++n<=max&&!BASIC.has(x)&&!BASIC.has(b[i])&&!Object.hasOwn(IRREG,x)&&!Object.hasOwn(IRREG,b[i])&&stem(x)!==stem(b[i])&&alike(x,b[i]));
+}
