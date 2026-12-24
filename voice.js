@@ -68,7 +68,7 @@ const Voice=(()=>{
   const cancel=()=>{job++;busy=warm=false;clearTimeout(again)};
   function flush(){clearTimeout(quiet);const b=buf;buf=null;carry='';if(armed&&b)h.hear(b,true)}
   const mute=()=>{armed=false;buf=null;carry='';clearTimeout(quiet);if(ios)cancel()};
-  return{ok:!!SR,ios,
+  const api={ok:!!SR,ios,
     get on(){return want},
     use(handler){h=handler},
     start(){if(!SR)return;want=true;idle=0;clearTimeout(again);if(ios){cancel();state('wait')}else{state('on');open()}},
@@ -81,4 +81,7 @@ const Voice=(()=>{
     // Ab jetzt zählt nur noch, was neu gesagt wird. sentence=true: Stücke zu einem Satz zusammensetzen
     arm(sentence=false){long=sentence;buf=null;carry='';clearTimeout(quiet);idx=last.i;words=last.n;armed=true;
       if(ios&&want){if(r){stale=heard;state(stale?'wait':'on')}else if(busy)state('wait');else loop()}}};
+  // Ein Fehler der Spracherkennung darf die Übung nicht anhalten
+  for(const k of ['start','stop','mute','prepare','arm']){const f=api[k];api[k]=(...a)=>{try{return f(...a)}catch(e){console.error(e)}}}
+  return api;
 })();

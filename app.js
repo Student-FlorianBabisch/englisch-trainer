@@ -334,8 +334,10 @@ function answer(texts,spoken){
   miss(g);
 }
 const miss=g=>finish(S.round.k==='d'||S.round.missed.includes(S.round.q[0])?'no':'again',g);
+// Mikrofon und Ton dürfen das Weiterblättern nie aufhalten
+const calm=f=>{try{f()}catch(e){console.error(e)}};
 function next(){
-  const R=S.round,r=R?.res;if(!r)return;clearTimeout(timer);clearTimeout(ready);hush();const key=R.q.shift(),first=!R.missed.includes(key),good=r.kind==='ok'&&first;
+  const R=S.round,r=R?.res;if(!R)return route();if(!R.q.length)return over();if(!r)return draw();clearTimeout(timer);clearTimeout(ready);hush();const key=R.q.shift(),first=!R.missed.includes(key),good=r.kind==='ok'&&first;
   if(r.kind==='again'){R.missed.push(key);R.q.push(key)}
   else{R.done++;if(good)R.good++;else if(first)R.missed.push(key)}
   if(R.k==='d')R.said.push(r.show);
@@ -346,7 +348,7 @@ function next(){
   if(R.q.length)draw();else over();
 }
 function over(){
-  const R=S.round;S.round=null;quiet();
+  const R=S.round;S.round=null;calm(quiet);
   if(R.k!=='v'){const p=prog(R.k,R.id);if(p.best==null||R.good/R.n>=p.best/p.n){p.best=R.good;p.n=R.n}setProg(R.k,R.id,p)}
   save();view('done');last={k:R.k,id:R.id};
   $('score').textContent=`${R.good} von ${R.n}`;
