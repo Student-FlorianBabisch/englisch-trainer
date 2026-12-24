@@ -40,7 +40,7 @@ const SEC={
   g:{hash:'grammatik',title:'Grammatik',intro:'Erst die Regel, dann kurze Übungen.',items:LESSONS,next:'Nächste Lektion',one:'Lektion',many:'Lektionen'},
   l:{hash:'lueckentext',title:'Lückentext',intro:'Zieh die Wörter in die Lücken oder tippe sie an.',items:TEXTS,next:'Nächster Text',one:'Text',many:'Texte'},
   s:{hash:'saetze',title:'Sätze übersetzen',intro:'Lies den deutschen Satz und sag oder tippe ihn auf Englisch.',items:TOPICS,next:'Nächstes Thema',one:'Thema',many:'Themen'},
-  d:{hash:'gespraeche',title:'Gespräche',intro:'Du hörst dein Gegenüber und antwortest auf Englisch.',items:TALKS,next:'Nächstes Gespräch',one:'Gespräch',many:'Gespräche'}};
+  d:{hash:'gespraeche',title:'Gespräche',intro:'Lies, was dein Gegenüber sagt, und antworte auf Englisch. Zum Anhören tippe auf den Lautsprecher.',items:TALKS,next:'Nächstes Gespräch',one:'Gespräch',many:'Gespräche'}};
 const TASK={v:'Übersetze ins Englische',s:'Übersetze den Satz'};
 
 let S={stat:{},own:{},round:null,typing:false,prog:{},level:'1',lv:'',hideDe:false};
@@ -132,12 +132,15 @@ function nearest(w,given){
 
 /* ---------- Vorlesen ---------- */
 const canSay='speechSynthesis' in window;
-function speak(t,done,lang='en-US',queue=false){
+function speak(t,done){const lang='en-US';
   let over=false;const end=()=>{if(!over){over=true;clearTimeout(wd);done?.()}};
   const wd=setTimeout(end,canSay?1800+t.length*110:0);
-  if(canSay)try{if(!queue&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),en=lang==='en-US';u.lang=lang;u.rate=en?.85:1;
+  if(canSay)try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.85;
     const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').startsWith(lang));if(v)u.voice=v;u.onend=u.onerror=end;speechSynthesis.speak(u)}catch{end()}
 }
+// Die App spricht nie von selbst. Das iPhone braucht vor dem Zuhören aber eine Sprachausgabe (siehe voice.js), deshalb hier eine stumme.
+function silent(done){let over=false;const end=()=>{if(!over){over=true;clearTimeout(wd);done?.()}},wd=setTimeout(end,canSay?700:0);
+  if(canSay)try{const u=new SpeechSynthesisUtterance('.');u.volume=0;u.lang='en-US';u.onend=u.onerror=end;speechSynthesis.speak(u)}catch{end()}}
 const hush=()=>{if(canSay)try{speechSynthesis.cancel()}catch{}};
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
 const sayBtn=t=>canSay?`<button class="say" data-say="${esc(t)}" aria-label="${esc(t)} anhören">${icon}</button>`:'';
@@ -218,7 +221,7 @@ function pick(){
 }
 
 /* ---------- Übung ---------- */
-let typing=true,timer=0,held=false,partner=false; // partner: das Gegenüber spricht gerade
+let typing=true,timer=0,held=false;
 const itemOf=(R,key)=>R.k==='v'?BY[key]:SEC[R.k].items[R.id].q[key];
 const cur=()=>itemOf(S.round,S.round.q[0]);
 function begin(k,id=0){
@@ -239,15 +242,13 @@ const showTime=(R,r)=>{const w=cur();if(R.k==='d')return 3200+(lastReply(R)?last
   if(w.opts)return r.kind==='ok'?2600:Math.max(8000,4000+$('also').textContent.length*70);if(R.k==='g'&&r.kind!=='ok')return 10000;if(w.long)return r.kind==='ok'?2600:6500;return r.kind==='ok'?1700:4200};
 function auto(){clearTimeout(timer);const R=S.round,r=R?.res,c=$('box');if(r)c.style.setProperty('--t',showTime(R,r)+'ms');c.classList.toggle('run',!!r&&!held);if(r&&!held)timer=setTimeout(next,showTime(R,r))}
 const saying=()=>S.round?.k==='v'?'das englische Wort':S.round?.k==='d'?'deine Antwort auf Englisch':'den Satz auf Englisch';
-const mic=(s,m)=>{$('mic').classList.toggle('on',s!=='off');$('mic').ariaPressed=s!=='off';const R=S.round;if(!R||R.k==='l'||R.res||typing||$('play').hidden||cur().opts)return;$('msg').textContent=m||(s==='wait'||s==='on'&&partner?'Hör zu …':s==='on'?`Ich höre zu. Sag ${saying()}.`:`Tippe auf das Mikrofon und sag ${saying()}.`)};
-Voice.use({state:mic,say:(t,l,done)=>speak(t,done,l,true),hear(alts,end){
+const mic=(s,m)=>{$('mic').classList.toggle('on',s!=='off');$('mic').ariaPressed=s!=='off';const R=S.round;if(!R||R.k==='l'||R.res||typing||$('play').hidden||cur().opts)return;$('msg').textContent=m||(s==='wait'?'Einen Moment …':s==='on'?`Ich höre zu. Sag ${saying()}.`:`Tippe auf das Mikrofon und sag ${saying()}.`)};
+Voice.use({state:mic,silent,hear(alts,end){
   if(!S.round||S.round.res||S.round.k==='l'||cur().opts)return true;
   const w=cur();
   if(end||alts.some(t=>check(w,t,true))){answer(alts,true);return true}
   $('msg').textContent=alts[0];return false}});
-// Auf dem iPhone wird vor dem Zuhören immer etwas vorgelesen (siehe voice.js)
-const cueFor=(R,note)=>note?{t:'Noch einmal, bitte.',l:'de-DE'}:{t:R.k==='v'?`Was heißt: ${cur().de}?`:cur().de,l:'de-DE'};
-const arm=cue=>{const w=cur();Voice.arm(w.long?2400:1300,!!w.long,cue)};
+const arm=()=>{const w=cur();Voice.arm(w.long?2400:1300,!!w.long)};
 
 /* Gesprächsverlauf */
 const turnNo=R=>R.done;
@@ -266,7 +267,6 @@ function drawChat(R){
   $('de').textContent=S.hideDe?'Deutsch zeigen':'Deutsch ausblenden';
   requestAnimationFrame(()=>{const c=$('chat');c.scrollTop=c.scrollHeight});
 }
-const partnerLine=R=>{const T=TALKS[R.id].turns,i=T.findIndex(t=>t.item===cur());return i>0?T[i-1].en:null};
 
 function draw(note='',fresh=false){
   const R=S.round,w=cur(),r=R.res,chat=R.k==='d',isOpt=!!w.opts;
@@ -289,7 +289,6 @@ function draw(note='',fresh=false){
     $('msg').textContent=r.kind==='ok'?(r.typo?'Richtig! Kleiner Tippfehler: So schreibt man es.':'Richtig!')
       :(r.given?`Deine Antwort: „${r.given}“. `:'')+(chat?'':r.kind==='again'?(w.long||isOpt?'Der Satz kommt':'Das Wort kommt')+' gleich noch einmal.':'Das üben wir beim nächsten Mal weiter.');
     $('mine').hidden=!r.given||r.kind==='ok'||isOpt; $('hear').hidden=!canSay; Voice.mute();$('hold').textContent=held?'Automatisch weiter':'Anhalten';if(typing)$('next').focus({preventScroll:true});auto();
-    const l=chat&&lastReply(R);if(l&&!R.closing){R.closing=true;speak(l.en)}
   }else{
     $('word').lang=isOpt?'en':'de';$('hint').textContent=w.hint||'';$('also').textContent='';
     if(isOpt){$('word').innerHTML=esc(w.de).replace('___','<span class="blank" role="img" aria-label="Lücke"></span>');
@@ -300,11 +299,7 @@ function draw(note='',fresh=false){
     $('mode').hidden=!Voice.ok;$('mode').textContent=typing?'Lieber sprechen':'Antwort eintippen';
     $('answer').value=R.draft||'';$('answer').placeholder=w.long?'Englischer Satz':'Englisches Wort';
     if(typing)$('msg').textContent=note;else mic(Voice.on?(Voice.ios?'wait':'on'):'off',note);
-    partner=false;const pl=chat&&!note&&R.spoke!==R.done&&partnerLine(R);
-    if(pl&&Voice.ios&&!typing){R.spoke=R.done;arm({t:pl,l:'en-US'})}
-    else if(pl){R.spoke=R.done;Voice.mute();partner=true;if(!typing)$('msg').textContent='Hör zu …';const at=R.done;
-      speak(pl,()=>{partner=false;if(S.round===R&&!R.res&&R.done===at&&!typing){mic(Voice.on?'on':'off');arm()}})}
-    else if(!typing)arm(cueFor(R,note));
+    if(!typing)arm();
     if(typing)$('answer').focus({preventScroll:true});
   }
 }
@@ -405,7 +400,7 @@ $('gapNext').onclick=()=>{const own=!!S.round.text,id=own?0:nextId('l',S.round.i
 
 /* ---------- Knöpfe ---------- */
 const home=k=>k==='v'?'vokabeln':SEC[k].hash;
-const startMic=()=>{if(typing)return;Voice.start();if(Voice.ios)speak('Los geht es.',null,'de-DE')}; // das iPhone erlaubt Vorlesen erst nach einem Tippen
+const startMic=()=>{if(typing)return;Voice.start();if(Voice.ios)silent()}; // muss direkt beim Tippen passieren
 $('startV').onclick=()=>{startMic();if(S.round?.k==='v')enter();else begin('v')};
 $('resumeBtn').onclick=()=>{if(S.round.k!=='l')startMic();enter()};
 $('lesStart').onclick=()=>{startMic();begin('g',+$('lesson').dataset.id)};
@@ -424,7 +419,7 @@ $('form').onsubmit=e=>{e.preventDefault();answer([$('answer').value],false)};
 $('answer').oninput=e=>{S.round.draft=e.target.value;save()};
 $('show1').onclick=$('show2').onclick=()=>miss('');
 $('opts').onclick=e=>{const b=e.target.closest('[data-opt]');if(!b)return;const w=cur(),o=b.dataset.opt;if(o===w.opts[0])finish('ok',o,w.en[0].t);else finish(S.round.missed.includes(S.round.q[0])?'no':'again',o==='–'?'nichts':o,w.en[0].t)};
-$('next').onclick=next;$('mic').onclick=()=>{if(Voice.on)Voice.stop();else{hush();Voice.start();arm(cueFor(S.round))}};
+$('next').onclick=next;$('mic').onclick=()=>{if(Voice.on)Voice.stop();else{hush();Voice.start();arm()}};
 $('hold').onclick=()=>{held=!held;$('hold').textContent=held?'Automatisch weiter':'Anhalten';auto()};
 $('de').onclick=()=>{S.hideDe=!S.hideDe;save();drawChat(S.round)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&Voice.on)Voice.stop()});

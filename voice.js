@@ -1,7 +1,7 @@
 // Dauerhaft offenes Mikrofon: einmal antippen, dann hört es Karte für Karte zu, bis man es ausschaltet.
 //
 // iPhone: Ab iOS 27 ist die Spracherkennung nach der ersten Sitzung taub (bugs.webkit.org/show_bug.cgi?id=321436).
-// Was laut den Berichten dort hilft: vor jeder Sitzung etwas vorlesen, kurz danach starten,
+// Was laut den Berichten dort hilft: vor jeder Sitzung eine Sprachausgabe (hier stumm), kurz danach starten,
 // continuous=false, und eine Sitzung nie mit stop() oder abort() abbrechen, sondern ausreden lassen.
 const Voice=(()=>{
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ua=navigator.userAgent;
@@ -9,7 +9,7 @@ const Voice=(()=>{
   // Android wiederholt im Dauerbetrieb Ergebnisse, dort wird stattdessen nach jeder Äußerung neu gestartet
   const cont=!ios&&!/Android/i.test(ua);
   let r=null,want=false,h=null,armed=false,idx=0,words=0,last={i:0,n:0},quiet=0,again=0,idle=0,err='',pause=1300,buf=null,worked=false,long=false,carry='';
-  let cue=null,turn=0,cueing=false,heard=false,watch=0;
+  let turn=0,cueing=false,heard=false,watch=0;
   const split=t=>t.trim().split(/\s+/).filter(Boolean);
   const state=(s,m='')=>h&&h.state(s,m);
   function open(){
@@ -46,7 +46,7 @@ const Voice=(()=>{
       if(/not-allowed|service|audio-capture|language/.test(err)){want=false;
         return state('off',worked?'Tippe einmal auf das Mikrofon, dann höre ich weiter zu.':'Das Mikrofon ist hier nicht erlaubt. Erlaube es im Browser oder tippe die Antwort ein.')}
       if(ios){if(cueing||!armed||mine!==turn)return;
-        if(++idle>2)return tired();cue={t:'Ich höre zu.',l:'de-DE'};return ready()}
+        if(++idle>2)return tired();return ready()}
       if(armed&&++idle>6){want=false;return state('off','Das Mikrofon macht Pause. Tippe darauf, dann geht es weiter.')}
       again=setTimeout(open,err==='network'?1500:250);
     };
@@ -56,13 +56,13 @@ const Voice=(()=>{
     try{me.start()}catch{err='service';me.onend()}
   }
   function tired(){want=false;armed=false;state('off','Ich höre nichts. Tippe noch einmal auf das Mikrofon. Hilft das nicht: App ganz schließen und neu öffnen.')}
-  // iPhone: erst die alte Sitzung ausreden lassen, dann vorlesen, dann zuhören
+  // iPhone: erst die alte Sitzung ausreden lassen, dann stumme Sprachausgabe, dann zuhören
   function ready(){
     if(!want||!armed)return;clearTimeout(again);const at=turn;
     if(r){again=setTimeout(ready,150);return}
-    const c=cue;cue=null;cueing=true;
+    cueing=true;state('wait');
     const listen=()=>{again=setTimeout(()=>{cueing=false;if(want&&armed&&at===turn){state('on');open()}},400)};
-    if(c){state('wait');h.say(c.t,c.l,()=>{if(at===turn)listen()})}else listen();
+    h.silent(()=>{if(at===turn)listen()});
   }
   function flush(){clearTimeout(quiet);const b=buf;buf=null;carry='';if(armed&&b)h.hear(b,true)}
   const mute=()=>{armed=false;turn++;cueing=false;buf=null;carry='';clearTimeout(quiet);if(ios)clearTimeout(again)};
@@ -73,7 +73,6 @@ const Voice=(()=>{
     stop(){want=false;mute();clearTimeout(again);if(!ios){const x=r;r=null;if(x)try{x.abort()}catch{}}state('off')},
     mute,
     // Ab jetzt zählt nur noch, was neu gesagt wird. sentence=true: Stücke zu einem Satz zusammensetzen
-    // spoken: was auf dem iPhone vorher vorgelesen wird, {t:Text,l:Sprache}, oder null, wenn gerade schon etwas vorgelesen wurde
-    arm(ms=1300,sentence=false,spoken=null){pause=ms;long=sentence;buf=null;carry='';clearTimeout(quiet);idx=last.i;words=last.n;armed=true;
-      if(ios){turn++;cueing=false;cue=spoken;if(want)ready()}}};
+    arm(ms=1300,sentence=false){pause=ms;long=sentence;buf=null;carry='';clearTimeout(quiet);idx=last.i;words=last.n;armed=true;
+      if(ios){turn++;cueing=false;if(want)ready()}}};
 })();
